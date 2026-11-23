@@ -1,0 +1,47 @@
+# 历史 OI 对资金费率预测的增量回测
+
+独立离线实验。资金费率及实际结算沿用上一轮冻结快照，截止 2026-11-22 12:18:36 UTC。价格沿用上一轮小时线快照。历史 OI 来自只读导出的 `derivative_history`，每小时每份合约一条。原始导出依次为 market ID、Unix 小时、数量字段、持仓量、数据库抓取时间（Unix 秒）。
+
+## 结果
+
+主测试（2026-10-01 00:00 UTC 至快照）涵盖 776 个代币和 436,941 个预测窗口记录，包含 285,765 条单腿和 151,176 条永续配对记录，窗口按预测周期计数。确认桶含 436,116 条互斥记录，覆盖相同日历。OI 快照共有 9 家交易所、4,300 个市场、2,949,093 条小时记录。
+
+- 主测试的 10 个组别和周期组合中，费率 + OI 的 MAE 均高于上一轮锁定的纯费率模型，高 1.14%–7.02%。同时加入价格与 OI 的组合 MAE 高 1.32%–9.30%。两者在确认桶和 11 月滚动留出段同样没有 MAE 胜出。
+- 同样本重新训练的对照中，单加 OI 在永续配对 24h、72h 分别降低 MAE 1.00%、2.70%，确认桶下降 1.01%、2.07%。11 月滚动折分别升高 0.29%、0.71%。
+- 在费率 + 价格基础上加 OI，永续配对 72h、168h 的 MAE 在 10 月起算的主测试分别下降 2.52%、2.24%，在 11 月滚动折分别升高 1.18%、0.25%。
+- 当时已入库的 OI 窗口共 57,140 条，预测起点落在 11 月 14–22 日（北京时间）。在这批窗口上，费率 + OI 同样在所有周期落后于锁定基准的 MAE。
+
+## 实验设置
+
+- 目标为单腿累计资金费率和永续配对累计费率差，单位 bp，周期 8、24、48、72、168 小时。现货腿没有资金费率。现货基差子样本要求每条永续腿有同交易所、同类别和报价币的现货交易价。
+- OI 特征按同一市场、同一数量单位计算。用距预测时点至少两小时的观测计算过去 1、4、8、24、72、168 小时对数变化、24 小时变化波动、4 小时相对 24 小时的变化加速度。要求当前和 24 小时前的同口径记录有效，排除这 24 小时内超过十倍的端点变化。其余不齐的特征保留缺失。交易所合约数、基础币数量或反向合约的名义面值数量可用，随标记价格折算的名义金额和日级、仅当前快照的 OI 不进入实验。
+- 在 OI 可用样本比较费率与费率 + OI。在价格与 OI 同时可用的交集，用完全相同的训练、验证和测试行比较四组输入。价格特征包括永续收益、波动和振幅，以及可取得的同市场现货和基差。所有变体固定 LightGBM 参数，目标为条件中位数。另在相同样本上评估上一轮锁定的纯费率模型与混合权重。
+- 主测试从 10 月 1 日开始，9 月验证。补充滚动测试从 11 月 1 日开始，10 月 18 日起验证，以检查新覆盖市场进入训练后的表现。两次测试的尾段重叠。每个标签必须在对应分段结束前结算完整。固定约 20% 代币排除出训练、验证。沿用 4 小时网格和原样本哈希，主桶约保留单腿 1/8、配对 1/16 起点。确认桶起点互斥，日历相同。
+- 主分析以历史事件时间对齐回填记录，并在 `database_asof_oi` 中单列每个使用的 OI 数值在当时已入库的测试窗口。表中的 `fetched_at` 可能在来源更正时更新，因此无法重建更正前的值。该子样本模型仍使用历史回填训练。只评估此时已入库的 OI 数值，不回推数据库当时的其它字段。两周移动区块给出逐项 95% 区间，区间是 challenger 减 baseline 的 MAE（bp）。方向命中使用实际和预测幅度阈值 0.1 bp，实际值在阈值内的窗口不参加方向分母。
+- `gain_pct` 为相对 MAE 降幅，正数表示误差下降。`gain_ex_top5_bp` 为剔除贡献最大的五个正贡献代币后的平均绝对误差减少量。现货、行情交集、未见代币和其它切片可能重叠。
+
+## 本地复跑
+
+资金费率快照与价格快照沿用上一轮。校验值见上一轮价格实验 README 和 `price-snapshot.sha256`。将下列输入名替换为快照路径。Rust 提取器复用上一轮价格实验的共享模块，Python 也复用上一轮的原始资金特征和评估函数。
+
+```sh
+cargo test --release --locked
+cargo run --release --locked -- funding-snapshot.tsv.gz primary.tsv price-bars.tsv.gz evidence/oi-hourly.tsv.gz
+FUNDING_ROUND2_CONFIRM=1 cargo run --release --locked -- funding-snapshot.tsv.gz confirmation.tsv price-bars.tsv.gz evidence/oi-hourly.tsv.gz
+python3 fit_oi.py primary.tsv primary.parquet ../2026-11-22-funding-only-round2/evidence/trees-primary results --confirm-tsv confirmation.tsv --confirm-cache confirmation.parquet
+python3 verify.py results primary.parquet confirmation.parquet
+```
+
+## 结果文件
+
+- `results/ablation.csv` 含每个模型、基准和子样本的 MAE、RMSE、方向命中率、区间和收益集中度。
+- `results/coverage.csv` 含各分段的窗口、代币、市场和组合数。
+- `results/venue-errors.csv` 与 `results/asset-errors.csv` 含每个市场组合、每个代币的 MAE。
+- `results/predictions.csv.gz` 含预测起点（Unix 小时）、市场、真实结算及模型逐窗口预测，单位 bp。同一窗口可出现在多个实验设置中。
+- `evidence/oi-hourly.tsv.gz` 是实验使用的小时 OI 快照，`evidence/source-coverage.csv` 是各来源的覆盖。
+
+## 研究参考
+
+- [Predictability of funding rates](https://www.sciencedirect.com/science/article/pii/S1057521926003911) 用纯费率历史检验 DAR 的样本外能力。
+- [Perpetual Futures Liquidity Assessment Report](https://resources.cryptocompare.com/asset-management/13710/1727949668129.pdf) 第 4 章研究 ETH 的 OI 与费率同期相关性。本实验检验滞后 OI 的预测增量。
+- [Bybit OI 接口](https://bybit-exchange.github.io/docs/v5/market/open-interest) 说明线性与反向合约的数量单位及单双边口径。

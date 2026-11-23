@@ -1,0 +1,46 @@
+# Funding-only forecast experiment
+
+This standalone experiment replays the frozen research snapshot. The only forecast inputs are the settled funding-rate series and their historical settlement timestamps. No quoted live schedule, price, open interest, premium, trading volume or future funding feeds are loaded for forecasting. Market compatibility metadata defines pair membership. Recorded settlement coverage is used to certify outcomes for scoring. Median models check gaps using past settlement timestamps, independent of metadata coverage.
+
+## Targets and split
+
+- Predict cumulative funding per perpetual contract and the net difference for compatible perpetual pairs. Positive net funding means short-leg funding minus long-leg funding.
+- Score 8, 24, 48, 72 and 168 hours from a 4-hour UTC origin grid. Native settlement timestamps define the labels. Require a causal schedule inference and ready Anchor history on each required leg for matched evaluation. A single-leg target corresponds to the funding component of a spot hedge. Spot availability is outside this experiment.
+- Select one candidate and one incumbent per target and horizon on 2026-08-01 through 2026-10-01 00:00 UTC. Evaluate the fixed choices on origins from 2026-10-01 00:00 UTC through the snapshot on 2026-11-22. Labels must mature within their respective folds. Earlier data is available for rolling features, and settled outcomes become available to historical templates after their own maturity.
+- Each choice minimizes sample-weighted MAE on validation. The main holdout test compares against the validation-selected incumbent. Check separately against the best realized holdout incumbent as a conservative benchmark. Confirmation requires at least 5% holdout MAE reduction, lower equal-asset MAE, and a paired 95% two-week moving-block interval below zero against the validation-selected incumbent. With approximately seven full holdout weeks and edge fragments these are exploratory, pointwise intervals.
+- Score RMSE, signed bias and directional accuracy with a ±0.1 bp dead band under the same observations. Scores use the frozen corrected vintage and overlapping horizons. Prior research has previously examined this underlying snapshot, so the new temporal holdout is parameter-selection holdout rather than newly collected forward data.
+
+## Models
+
+Incumbents are zero, persistence at the inferred native cadence, Anchor Baseline, Anchor Funding Reversion for pairs, Pulse v2 and Pulse v4. Their inputs are constrained to this experiment's common information set. The main panel does not rerun the Pulse DAR variants. A separate 24-asset audit adds DAR(1), DAR(4) and DAR(6), freezing the main validation choices. It includes BTC, ETH, SOL and HYPE plus the first 20 other assets sorted by SHA-256 of `funding-dar-audit-20261122|{asset}` among assets with at least 1,000 matched 48h perpetual-pair windows in validation. The SHA-256 of the input snapshot is `f410bc3668dacbc5e467cc95e38dff5adac88c1e8e9388524bb09c38926c2aa7`.
+
+| Candidate | Rule |
+|---|---|
+| Shrunk Anchor ×3 | Multiply the relevant Anchor point forecast by 0.25, 0.50 or 0.75. |
+| Robust mean reversion | Clip hourly innovations at three recent dispersion estimates, then estimate a 6h fast level and a 48h slow level. Let the fast level revert toward the slow level with a 12h half-life. |
+| Regime-gated reversion | Shrink the robust forecast to 0.75 when fast and slow agree in sign and the magnitude exceeds half recent dispersion, and to 0.25 otherwise. |
+| Direct window median | Median actual cumulative funding over up to 13 adjacent mature nonoverlapping windows of the same horizon. |
+| Conditional median | Use the five nearest historical starting states by fast funding level from the same 13-window history, then take their cumulative-outcome median. Reconstruct pair outcomes directly. |
+| Robust median blend | Blend the robust mean-reversion forecast and conditional median at equal weight and multiply by 0.75. |
+
+Median candidates fall back to half-strength Anchor when fewer than five historical windows pass the timestamp gap checks. Windows older than the asset's observable history are unavailable. On a pair, this rule is applied to the net target, not to independently estimated per-leg medians.
+
+## Run
+
+```sh
+cargo test --release --locked
+cargo run --release --locked -- /path/to/snapshot.tsv.gz scores.tsv
+python3 analyze.py select scores.tsv locked-models.json
+python3 analyze.py evaluate scores.tsv locked-models.json results.csv model-grid.csv
+```
+
+Append asset symbols after the output path for a mechanical pilot. Set `FUNDING_EXPERIMENT_NONOVERLAP=1` for an alternate UTC origin grid shifted by two hours with disjoint windows at every horizon. Set `FUNDING_EXPERIMENT_DAR=1` and pass the asset symbols in `dar-audit-assets.txt` for the DAR comparison. Both audits reuse `locked-models.json` from the main validation without reselection. Analysis uses DuckDB Python. The aggregated score file records losses by asset, UTC week and fold. No production services, database or published report are used by the runner.
+
+
+## Research references
+
+- Emre Inan, [Predictability of funding rates](https://doi.org/10.1016/j.irfa.2026.105464). BTC Binance and Bybit, next settlement and DAR; the paper evaluates squared error and directional accuracy.
+- [Certified Alpha Capacity](https://arxiv.org/html/2610.01115v2#S9). Illustrative funding event panel and no-intercept AR(1) decay benchmark.
+- Venym Labs, [Funding Rate Predictability: Comparing OU, ARIMA, and Regime-Switching Models](https://www.venym.ai/research/funding-rate-predictability-comparing-ou-arima-and-regime-switching-models). An unreviewed study of quoted, resampled rates. Its modest linear advantage and weak threshold-model results motivate parsimonious baselines and a simple gate.
+- Petar Zhivkov, [The Two-Tiered Structure of Cryptocurrency Funding Rate Markets](https://www.mdpi.com/2227-7390/14/2/346). Motivates testing the net pair target separately.
+- Tilmann Gneiting, [Making and Evaluating Point Forecasts](https://arxiv.org/abs/0912.0902). The median is the relevant target under absolute loss.

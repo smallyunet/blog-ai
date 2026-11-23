@@ -1,0 +1,45 @@
+# Funding-only forecast experiment, round 2
+
+Direct pooled median forecasting against the locked winners of round 1. The replay uses the frozen research snapshot with SHA-256 f410bc3668dacbc5e467cc95e38dff5adac88c1e8e9388524bb09c38926c2aa7.
+
+## Inputs and cohorts
+
+- Feature rows use only settled funding rates and historical settlement timestamps from the contract or two contracts in a pair. Cadence is inferred from the three latest settlement timestamps. Exchange-quoted schedules are ignored. Price, open interest, premium, volume, asset identifiers and venue identifiers are excluded from model features.
+- Predict cumulative native settlements at 8, 24, 48, 72 and 168 hours. Pair targets are short-leg minus long-leg funding. A single perpetual target measures the funding leg of a spot hedge.
+- Train from 2026-03-01 to 2026-08-01, select on August and September, and evaluate from 2026-10-01 to the Nov 22 snapshot. All cutoffs are UTC. Labels must mature within their phase. A fixed SHA-256 bucket with about 20% of assets is excluded from training and selection. The final interval was previously examined in round 1.
+- Sample a stable outcome-independent hash bucket from the 4-hour grid, retaining 1/8 of single-market origins and 1/16 of pair origins. Incrementing the bucket gives the replication set with no repeated origin for any market or pair. Comparisons share precisely the same sample.
+- Benchmark is the prior locked champion per target and horizon. Single-leg 8h uses Pulse v4, the stronger incumbent in round 1.
+
+## Candidates and evaluation
+
+- Weighted historical analogy: up to 24 already-complete nonoverlapping windows of length H, 21-day age half-life, similarity weight 1 / (1 + d²) based on normalized fast level and fast-minus-slow state. Predict the weighted median. Fewer than five windows fall back to the earlier conditional median.
+- Pooled direct conditional-median LightGBM: independent tree per target/horizon pooling across assets. Features include current and smoothed levels, mature 8/24/72/168h lags, previous forecast components, rate dispersion and cadence inferred from settled timestamps. Scale target by H times the maximum of dispersion, 25% of the absolute fast level, 25% of the absolute slow level and 0.025 bp/hour. Weight normalized losses by scale with a training 99th-percentile cap. Pair signed features are oriented by historical rate levels, with sign inverted back at prediction.
+- Small tree: at most 15 leaves, depth 4 and minimum 160 rows per leaf. Large: 31 leaves, depth 6 and minimum 120. Both use quantile 0.5, 150 rounds, learning rate 0.05, feature fraction 0.9, 63 bins and L2 penalty 2.
+- Blend shares of 25/50/75/100% are selected only on validation. The grid also includes scaling the prior champion to 75% or 125%. A challenger needs 1% improvement to displace the prior champion on validation. Assess held-out MAE, RMSE, direction with 0.1 bp dead band, asset-equal MAE, unseen-asset outcomes, time halves and nonoverlapping origins. Confidence intervals are pointwise paired two-week moving-block bootstrap intervals from a short calendar.
+
+## Reproduce
+
+Install Python dependencies lightgbm==4.6.0, duckdb==1.4.4 and numpy==1.26.4. The Rust CLI accepts a path to the frozen snapshot, then an output TSV path, then optional asset symbols.
+
+```sh
+cargo test --release --locked
+cargo run --release --locked -- /path/to/snapshot.tsv.gz features.tsv
+python3 round2.py features.tsv primary
+FUNDING_ROUND2_CONFIRM=1 cargo run --release --locked -- /path/to/snapshot.tsv.gz confirm.tsv
+python3 round2.py confirm.tsv confirm primary
+```
+
+Use a fresh output directory whenever the input changes. The optional Python third argument points to the frozen model directory for scoring only.
+
+## Research references
+
+- [Montero-Manso and Hyndman: pooling across univariate series](https://arxiv.org/abs/2008.00444)
+- [Marcellino, Stock and Watson: direct and iterated multi-step forecasts](https://collaborate.princeton.edu/en/publications/a-comparison-of-direct-and-iterated-multistep-ar-methods-for-fore/)
+- [Biau and Patra: nearest-neighbor quantile prediction](https://arxiv.org/abs/0908.2503)
+- [Montero-Manso and coauthors: FFORMA](https://robjhyndman.com/papers/fforma.pdf)
+- [Ke and coauthors: LightGBM](https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html)
+- [Venym Labs: funding rate models on quoted-rate observations](https://www.venym.ai/research/funding-rate-predictability-comparing-ou-arima-and-regime-switching-models)
+
+## Expanded-training sensitivity
+
+After checking the primary cohort, the training window was extended to 2026-09-01 00:00 UTC and selection was restricted to September. Rows must mature by the new cutoff and the asset exclusion stays fixed. This is a sensitivity check designed after inspecting the primary cohort, scored on the same two retrospective test buckets. Run the Python CLI with --expanded as its third argument. The selected trees are packaged with their respective selection manifests.

@@ -1,0 +1,51 @@
+# 资金费率预测组合离线回测
+
+重放同样本对比页的 20 个底层预测与对照，包括该页冻结的 LightGBM、Anchor、七个 Pulse 版本、第一轮回归和中位数系列。各组合接收同一窗口上的底层资金费率预测。源快照截至 2026-11-22 12:18:36 UTC，SHA-256 为 f410bc3668dacbc5e467cc95e38dff5adac88c1e8e9388524bb09c38926c2aa7。底层模型复用同样本对比实验的实现。
+
+## 回测结果
+
+两批留出样本共 2,009,630 条按预测周期计数的记录，现货配对子集与单腿记录重叠。主桶有 1,684 个代币，确认桶有 1,667 个。两桶都严格晚于组合权重校准截止点。
+
+- 现货 + 永续 24h、48h 的 MAE 拟合组合相对冻结 LightGBM 在主桶分别降低 MAE 5.38%、3.88%，确认桶分别降低 6.79%、4.92%。主桶剔除正向贡献最大的五个代币后，剩余样本的平均绝对误差仍减少 0.130、0.176 bp。
+- 75% 冻结 LightGBM + 25% 综合排名组合，在两桶均让 MAE、RMSE 和方向命中率同时改善的测试格为现货配对 5/5、双永续 4/5、单腿 5/5。双永续的 MAE 改善通常较小。
+- 永续 + 永续 8h 的方向加权投票将计分命中率从 63.03% 提至 73.98%，预测越过 0.1 bp 的覆盖率从 75.46% 升至 90.88%。在三种方向对照都越过阈值的共同窗口里，LightGBM 与加权投票命中率分别为 83.98%、83.99%。168h 投票提高方向命中率约 1.96 个百分点，MAE 也升高 7.31%。
+- 在全部三种结构和五个周期的 15 个格中，普通等权平均和普通中位数分别只有 2 个和 5 个格在两桶均降低 MAE。
+
+## 输出
+
+- results/results.csv 含组合规则的留出指标、基准、差值和逐项区间。
+- results/base-scores.csv 含每个底层预测与对照在同一窗口的得分。results/weights.json 含权重、聚合方法和验证选中规则。
+- results/direction-decomposition.csv 将方向命中拆分为信号覆盖率及在共同触发窗口上的命中率。results/asset-concentration.csv 记录相对 LightGBM 的代币集中度。
+- evidence/base.parquet 保留用于拟合和评分的逐窗口底层预测及标签。market_key 为市场或配对的匿名散列。evidence/base.sha256 记录校验值。
+
+## 样本与时间切分
+
+- 现货 + 永续、永续 + 永续、单腿永续，分别预测 8、24、48、72、168 小时累计资金费率或配对净费率。现货 + 永续是有兼容现货市场的单腿子集。
+- 每小时预测，使用市场或配对标识及预测时点的稳定散列。每桶保留约 1/32 单腿、1/64 永续配对起点。主桶和确认桶的起点互斥，两桶覆盖同一历史时段。
+- 10 月 1 日至 20 日拟合候选权重（结算完整），10 月 20 日至 11 月 1 日在主桶按三个目标分别选组合规则。按 11 月 1 日前所有已结算的主桶样本重新确定权重，冻结各规则。在 11 月 1 日至快照的主桶、确认桶进行相同评估。另评估同一组合内起点间隔至少一个周期的窗口。日期均为 UTC。
+- 底层对照包括冻结 LightGBM 和 10 月各指标表现最好的原始模型或对照。方向沿用报告的 0.1 bp 门槛。当实际绝对值大于 0.1 bp 时计入分母，预测绝对值也要大于 0.1 bp 且同号才能命中。
+- MAE 和方向差的逐项 95% 移动区块区间以同一日历区间内的所有记录同步重采样。区块至少 3 天，且覆盖对应预测周期。留出日历短，尤其 168h。确认桶复核抽样差异，两桶仍共享相同市场时段。
+
+## 组合方法
+
+- 等权平均和普通中位数覆盖全部适用的模型变体。零预测和末次费率延续为对照，不参加等权方法。
+- 家族等权、倒数名次加权、前三家族加权都从 Anchor、Pulse、稳健回归、历史中位数、LightGBM 五个家族各挑一个代表。排序目标分别为 MAE、RMSE、方向，或三者排名按 40%/30%/30% 合成。同时测试不去重的全模型排名加权。也尝试加权中位数、按方向名次投票决定正负且幅度使用加权绝对值，以及 75% LightGBM 加 25% 综合排名组合。
+- 另外拟合两个非负且总和为 1 的组合，分别优化平滑 MAE 和平方误差。它们可用零预测及延续对照，并轻度正则约束靠近冻结 LightGBM。优化器最多使用 45,000 条训练记录，校准排名和评估使用对应的全部抽样记录。
+- selected-mae、selected-rmse、selected-direction 是仅按 10 月内部验证选择的规则，以及用同一规则重新计算的冻结权重。其它记录是固定规则的留出表现。不同目标允许选不同组合。
+
+## 复跑
+
+Python 环境包含 NumPy、SciPy、DuckDB。Rust 提取器链接 LightGBM 4.6.0 原生库。
+
+```sh
+LIB=$(python3 -c 'import lightgbm,pathlib;print(pathlib.Path(lightgbm.__file__).parent/"lib")')
+export RUSTFLAGS="-L native=$LIB -C link-arg=-Wl,-rpath,$LIB"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+cargo test --release --locked
+cargo run --release --locked -- /path/to/snapshot.tsv.gz ../2026-11-22-funding-only-round2/evidence/trees-primary /path/to/base.tsv.gz
+python3 ensemble.py /path/to/base.tsv.gz /path/to/base.parquet results
+python3 verify.py /path/to/base.parquet results
+python3 direction_check.py /path/to/base.parquet results
+```
+
+[Forecast combinations: An over 50-year review](https://www.sciencedirect.com/science/article/pii/S0169207022001480) 介绍了简单组合与估计权重两类方法。

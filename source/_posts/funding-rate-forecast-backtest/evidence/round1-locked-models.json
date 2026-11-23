@@ -1,0 +1,42 @@
+{
+  "perp+perp|8": {
+    "candidate": "anchor-shrink-50",
+    "baseline": "anchor-reversion"
+  },
+  "perp+perp|24": {
+    "candidate": "anchor-shrink-50",
+    "baseline": "zero"
+  },
+  "perp+perp|48": {
+    "candidate": "robust-median-blend",
+    "baseline": "zero"
+  },
+  "perp+perp|72": {
+    "candidate": "robust-median-blend",
+    "baseline": "zero"
+  },
+  "perp+perp|168": {
+    "candidate": "robust-median-blend",
+    "baseline": "zero"
+  },
+  "single-perp|8": {
+    "candidate": "robust-mean-reversion",
+    "baseline": "pulse-v4"
+  },
+  "single-perp|24": {
+    "candidate": "robust-mean-reversion",
+    "baseline": "anchor-baseline"
+  },
+  "single-perp|48": {
+    "candidate": "robust-mean-reversion",
+    "baseline": "anchor-baseline"
+  },
+  "single-perp|72": {
+    "candidate": "regime-gated-reversion",
+    "baseline": "anchor-baseline"
+  },
+  "single-perp|168": {
+    "candidate": "regime-gated-reversion",
+    "baseline": "pulse-v2"
+  }
+}

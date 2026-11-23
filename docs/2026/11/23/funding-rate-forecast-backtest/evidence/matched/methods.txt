@@ -1,0 +1,22 @@
+# Matched original and research forecasts
+
+Replay all twenty forecast variants and controls on a single hourly holdout from 2026-10-01 00:00 UTC through the frozen snapshot at 2026-11-22 12:18:36 UTC. Report the 8, 24, 48, 72 and 168 hour cumulative funding targets for single perpetual, spot/perpetual and perpetual/perpetual. Only the perpetual pair target supports Anchor Funding Reversion. Spot/perpetual includes single-leg observations with a compatible spot market in the frozen catalog. It reuses the single-leg model.
+
+The runner reproduces the funding-only round-2 rules and inputs. It keeps the frozen primary LightGBM trees and blend weights, evaluates all prior anchors and seven Pulse variants, and compares all eight round-1 candidate configurations. Feature computation and model definitions use settled rates and historical settlement timestamps. The raw snapshot's live schedules are ignored. Catalog metadata implements pair/spot eligibility and recorded future coverage certifies scoring labels. Calendar coverage is frozen retrospectively. No model is refit across the holdout. AR and DAR fit rolling histories at each origin when a new settlement arrives. Fits prior to the holdout are skipped because the first predictions refit the same trailing rates; older events still provide all required features and training windows.
+
+Aggregation uses the same labels for every applicable model in a structure, asset and horizon. The per-asset MAE, RMSE and direction hit rate derive from additive loss and count statistics. Direction uses the ±0.1 bp dead band. The existing seven-cell full-hour comparison is reconciled against both frozen LightGBM and the previous incumbent. Public data consists of model score aggregates grouped by scope/horizon and asset. The raw funding snapshot and origin-level values are outside the Site tree.
+
+## Reproduce
+
+Install LightGBM 4.6.0 and DuckDB 1.4.4. Point the link and runtime library path at the installed native LightGBM library. The tree directory is the round-2 evidence/trees-primary artifact, which supplies the frozen model text files and locked.json.
+
+```sh
+LIB=$(python3 -c 'import lightgbm,pathlib;print(pathlib.Path(lightgbm.__file__).parent/"lib")')
+export RUSTFLAGS="-L native=$LIB -C link-arg=-Wl,-rpath,$LIB"
+export OMP_NUM_THREADS=1
+cargo test --release --locked
+cargo run --release --locked -- /path/to/snapshot.tsv.gz /path/to/trees-primary asset-week.tsv
+python3 build-data.py asset-week.tsv /path/to/full-window-summary.csv /path/to/Site/dist/compare/data
+```
+
+The freeze was identified by SHA-256 f410bc3668dacbc5e467cc95e38dff5adac88c1e8e9388524bb09c38926c2aa7. Per-scope public CSVs retain precise values across all eligible assets. Site numerical data is sharded for lazy asset switching.

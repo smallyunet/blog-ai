@@ -1,0 +1,35 @@
+# Incremental value of historical prices for funding forecasts
+
+Independent offline experiment. Funding targets and funding-derived features come from the original frozen 2026-11-22 snapshot, hash f410bc3668dacbc5e467cc95e38dff5adac88c1e8e9388524bb09c38926c2aa7. The hourly trade candles come from the read-only export in export-price.sql. The price archive hash is in price-snapshot.sha256.
+
+## Design
+
+- Predict cumulative funding for single perpetuals and net funding for two compatible perpetuals at 8, 24, 48, 72 and 168 hours. No OI, volume, live funding quotes or future prices enter the models.
+- Use hourly closed venue trade candles. The newest candle closes at least one hour before the forecast. Require 24 consecutive hourly returns per leg. The market-price cohort uses the available perpetual candles. The matched-spot cohort adds available spot candles on the same venue, with identical underlying, asset category and quote. Prices are normalized by contract unit factor. The log trade-close perpetual–spot basis is an observable proxy. A current absolute basis greater than log(1.25) is excluded from the matched-spot cohort.
+- The tree ablation uses the same LightGBM quantile objective (0.5), boost rounds, leaves, depth, weights and eligibility in each cell. Compare funding only, plus perpetual returns/volatility/range, plus spot returns/volatility/range, then plus log basis level, averages and changes. A robust direct linear model with a smoothed absolute loss and L2 regularization is a separate specification check. For linear models, apply the same deterministic maximum-40,000-row training subset to every variant per cell.
+- Train through 2026-09-01 00:00 UTC, select a price variant in September, and lock it before evaluating October 1 through the November 22 snapshot. Outcomes must mature inside the phase. A fixed hash bucket of assets is excluded from training and validation. Keep stable hash samples of an eligible 4h origin grid, 1/8 of single markets and 1/16 of pairs, plus a disjoint second bucket for locked-model replication. These buckets share the same retrospective calendar. The training and evaluation rows receiving a price variant and its funded control are identical.
+- The frozen benchmark is the earlier selected funding-only LightGBM and blend, evaluated without refitting on this same price-covered cohort. The linear check compares with its own matched no-price linear control. Confidence intervals are pointwise paired moving two-week block intervals calculated on a short calendar. Nonoverlapping-window and never-seen-asset summaries are also saved.
+
+## Run
+
+Use Rust, LightGBM 4.6.0, DuckDB 1.4.4, NumPy 1.26 and SciPy. All commands can run with local files.
+
+```sh
+cargo test --release --locked
+cargo run --release --locked -- funding-snapshot.tsv.gz primary.tsv price-bars.tsv.gz
+python3 fit_price.py primary.tsv primary.parquet results /path/to/trees-primary
+python3 linear_price.py primary.tsv primary.parquet results/linear-ablation.csv
+FUNDING_ROUND2_CONFIRM=1 cargo run --release --locked -- funding-snapshot.tsv.gz confirm.tsv price-bars.tsv.gz
+python3 confirm_price.py confirm.tsv confirm.parquet results /path/to/trees-primary
+```
+
+## Evidence keys
+
+group 0 denotes a single perpetual; group 1 denotes two perpetual legs. The subset 'all' is the complete eligible sample under that hash bucket. 'funding' is the newly refit no-price control; 'frozen' is the earlier locked no-price model. Positive gain_pct indicates lower MAE. The confidence interval is the challenger minus the reference MAE in bp. The two price cohorts overlap, so do not add their counts. The row flag selected marks validation choice.
+
+## Literature
+
+- Ackerer, Hugonnier and Jermann, [Perpetual Futures Pricing](https://arxiv.org/abs/2310.11771).
+- Hugonnier and Jermann, [Perpetual Futures Pricing with Stochastic Rates and Clamp](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5481866).
+- [Temporal Dynamics of Market Microstructure in Cryptocurrency Perpetual Futures](https://www.mdpi.com/2227-7072/14/5/103).
+- [Binance's funding and impact premium specification](https://www.binance.com/en/support/faq/detail/360033525031) and [Coinbase's primer](https://www.coinbase.com/institutional/research-insights/research/market-intelligence/a-primer-on-perpetual-futures).

@@ -1,0 +1,44 @@
+# Offline funding forecast backtest
+
+A read-only PostgreSQL export, standalone Rust replay, DuckDB aggregation and self-contained HTML report. The replay works on a compressed file and has no database connection. It needs no Funding Spy binaries, service processes, API credentials or web server.
+
+## Run
+
+Export from a connection with read access to the funding tables. Prefer a database replica or consistent restored snapshot if available. Run the export against one connection. It uses a repeatable-read, read-only transaction and selects market metadata, native settlements, complete coverage intervals and historical settlement schedule observations.
+
+```sh
+set -o pipefail
+psql -X -q -v ON_ERROR_STOP=1 -f export.sql | gzip -1 > snapshot.tsv.gz.partial
+mv snapshot.tsv.gz.partial snapshot.tsv.gz
+shasum -a 256 snapshot.tsv.gz
+```
+
+Build once, then validate representative markets before starting all assets. Use separate output directories for different configurations. A finished asset shard is written atomically. Re-running with the same snapshot, output directory and filter resumes unfinished shards. Run one replay process per output directory.
+
+```sh
+cargo test --release --locked
+cargo build --release --locked
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+target/release/funding-forecast-backtest snapshot.tsv.gz pilot 6 BTC ETH SOL HYPE NATGAS ARIA DODO XVG
+.venv/bin/python validate.py snapshot.tsv.gz pilot
+
+target/release/funding-forecast-backtest snapshot.tsv.gz full 8
+.venv/bin/python validate.py snapshot.tsv.gz full
+.venv/bin/python report.py full results --snapshot snapshot.tsv.gz --pilot pilot
+```
+
+Open `results/funding-forecast-backtest.html` in a browser that supports the standard `DecompressionStream` API. It embeds aggregate results and loads market drilldown from the local `asset-data` directory on demand. Keep that directory beside the HTML when moving the report. The report needs no internet access. Optional asset arguments restrict the replay. Add `--trace-all` with a small asset selection to retain every certified prediction and outcome in the trace files.
+
+The production comparison runs the nine named models and two simple references. Anchor Funding Reversion is evaluated in its supported perp + perp structure. Anchor horizons outside 48 hours are shown as offline extensions. The next-settlement target applies to one perpetual leg. A spot-compatible series reports the same funding as its short perpetual reference and is counted once regardless of the number of spot markets. Compatibility uses snapshot market metadata. For perp pairs, the later lexical market ID is short.
+
+## Evidence
+
+- `markets.parquet` contains the market inventory, compatible spot IDs, event and forecast coverage, fit reasons and dominant realized cadence.
+- `scores.parquet` contains score sufficient statistics per asset, structure, market or pair, horizon, cohort and model. `abs`, `squared` and `bias` are sums. `hist` encodes error histogram counts as `bin:count` entries. `persistence-on-fit` rows carry the candidate model ID whose fitting subset determines the persistence comparison.
+- `blocks.parquet` contains matched loss aggregates by asset, UTC week, horizon, structure and model. UTC weeks are consecutive 168-hour bins from the Unix epoch.
+- `traces.parquet` contains sampled point predictions and certified outcomes. Default spacing is 48 hours for a single leg and 336 hours for a perp pair. Default traces cover 48h and the single-leg next settlement. The underlying aggregates use every eligible hour.
+- `summary.json` contains report-level metrics, coverage, head-to-head uncertainty, snapshot fingerprint, pilot counts and the model source revision.
+
+Source logic is pinned to Funding Spy backend revision `e7f1a1f486226e4d2859066befdde4987640f97f`. `src/pulse_fit.rs` is the AR/DAR and zero-intercept fit source from that revision. The replay adapts the legacy AR(1) fit, scheduling, Anchor EWMA and scoring to historical rolling origins. The raw snapshot includes current corrected historical values. It cannot reproduce unavailable historical data vintages.
