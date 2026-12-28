@@ -2,6 +2,8 @@
 layout: post
 title: Telegram 项目方向汇总
 date: 2026-08-30 20:53:00
+categories: [技术调研]
+description: 从团队讨论中归纳 Telegram 上可做的产品方向，用同一组问题比较用户需求、开发难度与商业可行性。
 ---
 
 # Telegram 项目方向汇总

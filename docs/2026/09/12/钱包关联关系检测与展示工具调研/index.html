@@ -1,6 +1,7 @@
-<!-- Stable asset version (for cache busting without full-site churn)--><!DOCTYPE html><html lang="zh-cn"><head><title>钱包关联关系检测与展示工具调研</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><!-- Mobile viewport: include viewport-fit=cover to allow CSS safe-area usage on full-screen devices--><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><!-- iOS Safari / PWA status bar style (use default so text stays legible on light background)--><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><!-- SEO basics--><meta name="description" content="AI 生成的中文文章，保留 AI 标识。"><!-- Open Graph & Twitter--><link rel="canonical" href="https://ai.smallyu.net/2026/09/12/钱包关联关系检测与展示工具调研/"><meta property="og:title" content="钱包关联关系检测与展示工具调研"><meta property="og:type" content="article"><meta property="og:url" content="https://ai.smallyu.net/2026/09/12/钱包关联关系检测与展示工具调研/"><meta property="og:site_name" content="smallyu的AI文章"><meta name="twitter:card" content="summary_large_image"><!-- Browser UI color--><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><!-- stylesheets--><!-- Use a stable, configurable asset version to prevent full-site churn on every build.--><!-- Set `asset_version` in theme _config.yml when you actually change CSS/JS.--><link rel="stylesheet" href="/css/xcode.min.css?v=v1.2"><link rel="stylesheet" href="/css/post.css?v=v1.2"><!-- unified typography overrides for both home and post pages--><link rel="stylesheet" href="/css/typography.css?v=v1.2"><link rel="stylesheet" href="/css/header.css?v=20261117-2"><link rel="stylesheet" href="/css/ai-badge.css?v=1"><link rel="stylesheet" href="/css/ai-content.css?v=5"><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="smallyu的AI文章" type="application/atom+xml">
-<link rel="alternate" href="/rss.xml" title="smallyu的AI文章" type="application/rss+xml">
-</head><body class="article-page"><nav class="site-header" role="navigation" aria-label="主导航"><a class="site-header-brand" href="/">smallyu的AI文章</a><ul class="site-header-menu"><li><a class="is-active" href="/" target="_self">AI 文章</a></li></ul></nav><div><div class="inner"><h1>钱包关联关系检测与展示工具调研<span class="ai-badge" aria-label="AI article">AI</span></h1><div class="time">2026-09-12</div><div class="title-margin"></div><div class="ai-content"><h2 id="1-范围与主要结论"><a href="#1-范围与主要结论" class="headerlink" title="1. 范围与主要结论"></a>1. 范围与主要结论</h2><p>本文件整理十类常见链上分析产品，重点回答：在哪里查看钱包关系、页面展示什么、指标如何定义、公开的检测方法是什么，以及有哪些可查看的例子。资料核查日期为 <strong>2026 年 9 月 12 日</strong>。</p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>钱包关联关系检测与展示工具调研</title><meta name="description" content="比较十类链上分析产品如何呈现钱包间的资金往来和地址聚类，说明哪些线索值得跟进，哪些关系仍不能确认。"><meta property="og:title" content="钱包关联关系检测与展示工具调研"><meta property="og:description" content="比较十类链上分析产品如何呈现钱包间的资金往来和地址聚类，说明哪些线索值得跟进，哪些关系仍不能确认。"><meta property="og:site_name" content="smallyu的AI文章"><meta property="og:url" content="https://ai.smallyu.net/2026/09/12/钱包关联关系检测与展示工具调研/"><meta property="og:type" content="article"><link rel="canonical" href="https://ai.smallyu.net/2026/09/12/钱包关联关系检测与展示工具调研/"><link rel="icon" href="/folio.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS"><link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Atom"><script>try {
+  const saved = localStorage.getItem('folio-theme')
+  if (saved) document.documentElement.dataset.theme = saved
+} catch {}</script><link rel="stylesheet" href="/folio.css"><script defer src="/folio.js"></script><meta name="generator" content="Hexo 6.3.0"></head><body id="top"><a class="skip" href="#content">跳至内容</a><div id="progress"></div><header class="mast"><div class="wrap bar"><a class="brand" href="/" aria-label="smallyu AI 首页"><img src="/folio.svg" width="34" height="34" alt="">smallyu<span>AI</span></a><nav aria-label="主导航"><a href="/">文章</a><a href="/about/">关于</a><a class="icon" href="/rss.xml" title="订阅 RSS" aria-label="订阅 RSS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"></path></svg></a><button class="icon" id="mode" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></button></nav></div></header><main class="wrap" id="content"><article class="paper"><header class="lead"><div class="byline"><a href="/categories/%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94/">技术调研</a><time datetime="2026-09-12">2026.09.12</time><span>21 分钟阅读</span><span>AI 生成</span></div><h1>钱包关联关系检测与展示工具调研</h1><p>比较十类链上分析产品如何呈现钱包间的资金往来和地址聚类，说明哪些线索值得跟进，哪些关系仍不能确认。</p></header><div class="reading"><aside><details id="outline" open="open"><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E8%8C%83%E5%9B%B4%E4%B8%8E%E4%B8%BB%E8%A6%81%E7%BB%93%E8%AE%BA"><span class="toc-text">1. 范围与主要结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E5%B7%A5%E5%85%B7%E4%B8%8E%E9%A1%B5%E9%9D%A2%E5%85%A5%E5%8F%A3%E6%80%BB%E8%A1%A8"><span class="toc-text">2. 工具与页面入口总表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-Bubblemaps%EF%BC%9A%E6%8C%81%E4%BB%93%E5%85%B3%E7%B3%BB%E5%9B%BE"><span class="toc-text">3. Bubblemaps：持仓关系图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-Arkham%EF%BC%9A%E4%BB%8E%E5%9C%B0%E5%9D%80%E5%85%B3%E7%B3%BB%E5%88%B0%E5%AE%9E%E4%BD%93%E5%BD%92%E5%B1%9E"><span class="toc-text">4. Arkham：从地址关系到实体归属</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Nansen%EF%BC%9A%E5%85%B3%E8%81%94%E9%92%B1%E5%8C%85%E3%80%81%E4%BA%A4%E6%98%93%E5%AF%B9%E6%89%8B%E4%B8%8E%E9%92%B1%E5%8C%85%E5%AF%B9%E6%AF%94"><span class="toc-text">5. Nansen：关联钱包、交易对手与钱包对比</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-GeckoTerminal-x2F-CoinGecko%EF%BC%9A%E9%9B%86%E7%BE%A4%E6%8C%81%E4%BB%93%E6%8C%87%E6%A0%87%E4%B8%8E%E5%AE%89%E5%85%A8%E8%AF%84%E5%88%86"><span class="toc-text">6. GeckoTerminal &#x2F; CoinGecko：集群持仓指标与安全评分</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-CoinMarketCap-x2F-DexScan%EF%BC%9A%E6%8C%81%E4%BB%93%E6%A0%87%E7%AD%BE%E4%B8%8E%E5%9C%B0%E5%9D%80%E6%B4%BB%E5%8A%A8"><span class="toc-text">7. CoinMarketCap &#x2F; DexScan：持仓标签与地址活动</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-GMGN%EF%BC%9A%E6%97%A9%E6%9C%9F%E4%BA%A4%E6%98%93%E6%A0%87%E7%AD%BE%E4%B8%8E%E9%9B%86%E6%88%90%E6%B0%94%E6%B3%A1%E5%9B%BE"><span class="toc-text">8. GMGN：早期交易标签与集成气泡图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-Birdeye%EF%BC%9A%E6%A0%87%E7%AD%BE%E7%BE%A4%E4%BD%93%E6%8C%81%E4%BB%93%E4%B8%8E%E9%A6%96%E7%AC%94-SOL-%E6%9D%A5%E6%BA%90"><span class="toc-text">9. Birdeye：标签群体持仓与首笔 SOL 来源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-Etherscan%EF%BC%9A%E8%BD%AC%E8%B4%A6%E8%AF%81%E6%8D%AE%E4%B8%8E-Token-Flow-Visualizer"><span class="toc-text">10. Etherscan：转账证据与 Token Flow Visualizer</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-DEX-Screener%EF%BC%9A%E4%BA%A4%E6%98%93%E5%9C%B0%E5%9D%80%E8%A7%82%E5%AF%9F%E5%85%A5%E5%8F%A3"><span class="toc-text">11. DEX Screener：交易地址观察入口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-GoPlus%EF%BC%9A%E5%90%88%E7%BA%A6%E8%A7%92%E8%89%B2%E5%92%8C%E6%8C%81%E4%BB%93%E9%A3%8E%E9%99%A9"><span class="toc-text">12. GoPlus：合约角色和持仓风险</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#13-%E5%90%84%E7%A7%8D%E2%80%9C%E5%85%B3%E8%81%94%E2%80%9D%E7%9A%84%E7%9B%B4%E8%A7%82%E5%8C%BA%E5%88%AB"><span class="toc-text">13. 各种“关联”的直观区别</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#14-%E7%A4%BA%E4%BE%8B%E4%B8%8E%E9%93%BE%E6%8E%A5%E6%A0%B8%E5%AE%9E%E6%B8%85%E5%8D%95"><span class="toc-text">14. 示例与链接核实清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#15-%E6%9D%A5%E6%BA%90%E7%9B%AE%E5%BD%95"><span class="toc-text">15. 来源目录</span></a></li></ol></nav></details></aside><div class="prose"><h2 id="1-范围与主要结论"><a href="#1-范围与主要结论" class="headerlink" title="1. 范围与主要结论"></a>1. 范围与主要结论</h2><p>本文件整理十类常见链上分析产品，重点回答：在哪里查看钱包关系、页面展示什么、指标如何定义、公开的检测方法是什么，以及有哪些可查看的例子。资料核查日期为 <strong>2026 年 9 月 12 日</strong>。</p>
 <p>钱包“有关联”至少有四种含义：存在转账、共享交易对手、具有行为相关性、被归属到同一实体。它们的证据强度不同。<strong>一条图连线通常不是共同所有权证明，一个风险分数也不是地址关联图。</strong></p>
 <p>主要结论如下：</p>
 <ul>
@@ -81,7 +82,7 @@
 </tr>
 </tbody></table>
 <p>入口可访问不等于全部功能可用。动态页面、登录、订阅、链覆盖和刷新状态都会影响结果。文末另列本次实例核实情况；未加载的图没有被当成完整实时样本。</p>
-<h2 id="3-Bubblemaps：持仓关系图"><a href="#3-Bubblemaps：持仓关系图" class="headerlink" title="3. Bubblemaps：持仓关系图"></a>3. Bubblemaps：持仓关系图</h2><h3 id="3-1-页面与展示"><a href="#3-1-页面与展示" class="headerlink" title="3.1 页面与展示"></a>3.1 页面与展示</h3><p>官方说明：<a href="https://wiki.bubblemaps.io/bubblemaps-v2/how-does-it-work">How does it work?</a>。[^1]</p>
+<h2 id="3-Bubblemaps：持仓关系图"><a href="#3-Bubblemaps：持仓关系图" class="headerlink" title="3. Bubblemaps：持仓关系图"></a>3. Bubblemaps：持仓关系图</h2><h3 id="3-1-页面与展示"><a href="#3-1-页面与展示" class="headerlink" title="3.1 页面与展示"></a>3.1 页面与展示</h3><p>官方说明：<a href="https://wiki.bubblemaps.io/bubblemaps-v2/how-does-it-work">How does it work?</a>。<sup id="ref-1"><a href="#note-1">[1]</a></sup></p>
 <p>默认视图以主要持币地址为节点，气泡大小体现持仓，连接体现转账关系。点击节点可以查看地址及持仓；查看转入&#x2F;转出记录可定位关系中的资产和交易时间。历史视图与当前图应分别理解。</p>
 <table>
 <thead>
@@ -118,26 +119,26 @@
 </tr>
 </tbody></table>
 <p>视图会受节点范围、过滤条件和数据更新时间影响。高活跃服务节点可能产生大量关系；官方有专门的显示处理。<strong>没有画出线，不等于历史上没有联系。</strong></p>
-<h3 id="3-2-公开方法"><a href="#3-2-公开方法" class="headerlink" title="3.2 公开方法"></a>3.2 公开方法</h3><p><strong>基础图：</strong>持仓记录确定观察对象，转账数据确定连接。V2 的连接不局限于正在研究的那一种代币；部分关系可能涉及跨链。[^1]</p>
-<p><strong>Magic Nodes：</strong>加入不在当前主要持币列表中的中间地址，帮助展示间接资金联系。这里新增的节点可能当前不持有目标币。[^2]</p>
-<p><strong>Time Nodes：</strong>用时间维度组织互动，显示时间上协调的地址关系。它与单纯的地址转账边不同；具体产品实现、完整判定参数及所有链的覆盖不能从公开概述完整还原。[^3]</p>
+<h3 id="3-2-公开方法"><a href="#3-2-公开方法" class="headerlink" title="3.2 公开方法"></a>3.2 公开方法</h3><p><strong>基础图：</strong>持仓记录确定观察对象，转账数据确定连接。V2 的连接不局限于正在研究的那一种代币；部分关系可能涉及跨链。<sup><a href="#note-1">[1]</a></sup></p>
+<p><strong>Magic Nodes：</strong>加入不在当前主要持币列表中的中间地址，帮助展示间接资金联系。这里新增的节点可能当前不持有目标币。<sup id="ref-2"><a href="#note-2">[2]</a></sup></p>
+<p><strong>Time Nodes：</strong>用时间维度组织互动，显示时间上协调的地址关系。它与单纯的地址转账边不同；具体产品实现、完整判定参数及所有链的覆盖不能从公开概述完整还原。<sup id="ref-3"><a href="#note-3">[3]</a></sup></p>
 <h3 id="3-3-可查看的示例"><a href="#3-3-可查看的示例" class="headerlink" title="3.3 可查看的示例"></a>3.3 可查看的示例</h3><p><strong>官方历史案例：SHIB 的 Magic Nodes 对比。</strong>官方教程提供两张可分享图：</p>
 <ul>
 <li><a href="https://v2.bubblemaps.io/map/PWljIpdYB8TZuUfaDSwT">SHIB：默认关系图</a></li>
 <li><a href="https://v2.bubblemaps.io/map/LSxRoiNVWvIanZJdFyTS">SHIB：加入 Magic Nodes 的关系图</a></li>
 <li><a href="https://wiki.bubblemaps.io/bubblemaps-v2/magic-nodes">案例原文及配图</a></li>
 </ul>
-<p>教程展示：加入非持币中间地址后，原来不明显的资金路径可以连起来。这证明默认持币图与扩展关系图观察范围不同，不能据此直接断言所有节点同属一个控制者。[^2]</p>
+<p>教程展示：加入非持币中间地址后，原来不明显的资金路径可以连起来。这证明默认持币图与扩展关系图观察范围不同，不能据此直接断言所有节点同属一个控制者。<sup><a href="#note-2">[2]</a></sup></p>
 <p><strong>实际访问状态：</strong>默认案例链接在本次浏览器访问中重定向为 <a href="https://v2.bubblemaps.io/map?address=0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce&chain=eth">SHIB 当前查询入口</a>，随后页面显示加载错误。因此案例结论来自官方历史教程，未将历史百分比或图结构当作当前值。</p>
-<p><strong>时间关系案例：</strong><a href="https://wiki.bubblemaps.io/bubblemaps-v2/time-nodes">Time Nodes 官方页面</a>附有 BULLISH、OVPP 图示，分别说明服务节点的时间关系和早期交易协调线索。本文件将其视为供应商案例，不独立确认项目方身份。[^3]</p>
+<p><strong>时间关系案例：</strong><a href="https://wiki.bubblemaps.io/bubblemaps-v2/time-nodes">Time Nodes 官方页面</a>附有 BULLISH、OVPP 图示，分别说明服务节点的时间关系和早期交易协调线索。本文件将其视为供应商案例，不独立确认项目方身份。<sup><a href="#note-3">[3]</a></sup></p>
 <h2 id="4-Arkham：从地址关系到实体归属"><a href="#4-Arkham：从地址关系到实体归属" class="headerlink" title="4. Arkham：从地址关系到实体归属"></a>4. Arkham：从地址关系到实体归属</h2><h3 id="4-1-页面-URL"><a href="#4-1-页面-URL" class="headerlink" title="4.1 页面 URL"></a>4.1 页面 URL</h3><ul>
 <li>关系图：<a href="https://arkm.com/visualizer">arkm.com&#x2F;visualizer</a></li>
 <li>路径追踪：<a href="https://arkm.com/tracer">arkm.com&#x2F;tracer</a></li>
 <li>官方实体示例：<a href="https://arkm.com/explorer/entity/blackrock">BlackRock entity</a></li>
-<li>功能与页面说明：<a href="https://info.arkm.com/research/how-to-use-arkham-intel-guide-explained">How To Use Arkham Intel</a>。[^4]</li>
+<li>功能与页面说明：<a href="https://info.arkm.com/research/how-to-use-arkham-intel-guide-explained">How To Use Arkham Intel</a>。<sup id="ref-4"><a href="#note-4">[4]</a></sup></li>
 </ul>
-<h3 id="4-2-展示与公开方法"><a href="#4-2-展示与公开方法" class="headerlink" title="4.2 展示与公开方法"></a>4.2 展示与公开方法</h3><p>Visualizer 展示地址或实体之间的资金关系；Tracer 更强调资金沿地址顺序流动的路径。交易明细可以提供资产、金额和时间依据，实体视图则把平台归属到同一主体的地址汇总。[^4]</p>
-<p>Arkham 将元数据区分为三层：<strong>Entity 是主体集合，Label 是具体地址名称，Tag 是行为或属性说明</strong>。其公开方法概述包含链上聚类、机器学习、链下公开资料、内部研究和社区情报。完整模型、权重和每个实体的全部证据未公开。[^4]</p>
+<h3 id="4-2-展示与公开方法"><a href="#4-2-展示与公开方法" class="headerlink" title="4.2 展示与公开方法"></a>4.2 展示与公开方法</h3><p>Visualizer 展示地址或实体之间的资金关系；Tracer 更强调资金沿地址顺序流动的路径。交易明细可以提供资产、金额和时间依据，实体视图则把平台归属到同一主体的地址汇总。<sup><a href="#note-4">[4]</a></sup></p>
+<p>Arkham 将元数据区分为三层：<strong>Entity 是主体集合，Label 是具体地址名称，Tag 是行为或属性说明</strong>。其公开方法概述包含链上聚类、机器学习、链下公开资料、内部研究和社区情报。完整模型、权重和每个实体的全部证据未公开。<sup><a href="#note-4">[4]</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -162,10 +163,10 @@
 <td>用户创建或修改的归类，不应视为 Arkham 自动认定</td>
 </tr>
 </tbody></table>
-<p>平台专门说明过预测标签与已验证标签不同，也调整过自定义标签的展示以避免误解。[^5][^6]</p>
+<p>平台专门说明过预测标签与已验证标签不同，也调整过自定义标签的展示以避免误解。<sup id="ref-5"><a href="#note-5">[5]</a></sup><sup id="ref-6"><a href="#note-6">[6]</a></sup></p>
 <h3 id="4-3-示例如何阅读"><a href="#4-3-示例如何阅读" class="headerlink" title="4.3 示例如何阅读"></a>4.3 示例如何阅读</h3><p>BlackRock 页面是<strong>平台实体归类示例</strong>，不是本文件独立审计的地址清单。阅读时应分别检查：实体包含的地址、地址具体标签、实体对外资金流，以及标签的证据类型。不要把“向该实体转过账”理解成“属于该实体”。</p>
 <p>旧的 <code>intel.arkm.com</code> Visualizer、Tracer 和该实体链接在本次访问中重定向到 <code>arkm.com</code>。入口已核实，完整交互式资金图未在本次逐节点审计。</p>
-<h2 id="5-Nansen：关联钱包、交易对手与钱包对比"><a href="#5-Nansen：关联钱包、交易对手与钱包对比" class="headerlink" title="5. Nansen：关联钱包、交易对手与钱包对比"></a>5. Nansen：关联钱包、交易对手与钱包对比</h2><h3 id="5-1-页面与功能入口"><a href="#5-1-页面与功能入口" class="headerlink" title="5.1 页面与功能入口"></a>5.1 页面与功能入口</h3><p>产品入口：<a href="https://app.nansen.ai/">app.nansen.ai</a>。官方 <a href="https://academy.nansen.ai/help/articles/0002013-nansen-profiler-101">Nansen Profiler 101</a>介绍三个功能：地址 Profiler、Wallet Profiler for Token、Wallet Pair Profiler。最后一种用于同时查看两个地址的直接交易、共享交易对手和网络关系。具体页面可能需要登录。[^7]</p>
+<h2 id="5-Nansen：关联钱包、交易对手与钱包对比"><a href="#5-Nansen：关联钱包、交易对手与钱包对比" class="headerlink" title="5. Nansen：关联钱包、交易对手与钱包对比"></a>5. Nansen：关联钱包、交易对手与钱包对比</h2><h3 id="5-1-页面与功能入口"><a href="#5-1-页面与功能入口" class="headerlink" title="5.1 页面与功能入口"></a>5.1 页面与功能入口</h3><p>产品入口：<a href="https://app.nansen.ai/">app.nansen.ai</a>。官方 <a href="https://academy.nansen.ai/help/articles/0002013-nansen-profiler-101">Nansen Profiler 101</a>介绍三个功能：地址 Profiler、Wallet Profiler for Token、Wallet Pair Profiler。最后一种用于同时查看两个地址的直接交易、共享交易对手和网络关系。具体页面可能需要登录。<sup id="ref-7"><a href="#note-7">[7]</a></sup></p>
 <h3 id="5-2-可核实的指标与接口"><a href="#5-2-可核实的指标与接口" class="headerlink" title="5.2 可核实的指标与接口"></a>5.2 可核实的指标与接口</h3><table>
 <thead>
 <tr>
@@ -190,14 +191,14 @@
 <td>当前公开定义是 EVM 钱包最早收到原生 Gas 资产的资助来源</td>
 </tr>
 </tbody></table>
-<p>Related Wallets 文档提供当前关系视图，不提供任意历史时间范围查询；关系类型字段存在，但不能据此推断所有内部分类逻辑已公开。[^8]</p>
-<p>Counterparties 是对互动数据的统计，可以按钱包或实体聚合。<strong>交易对手是交互对象，不是同伙或同一控制者的同义词。</strong>[^9]</p>
-<p>First Funder 的资产口径尤其重要：原生 Gas 资产的首次来源，不必然是钱包 USDC 或全部资金的来源。该接口对地址和链有明确范围，不能泛化为所有链、所有资产的完整资金溯源。[^10]</p>
-<h3 id="5-3-示例"><a href="#5-3-示例" class="headerlink" title="5.3 示例"></a>5.3 示例</h3><p>官方 Counterparties 文档以公开地址 <code>0x28c6c06298d514db089934071355e5743bf21d60</code> 和 Coinbase 实体为参数示例，说明“单地址对手”和“实体汇总对手”的差别。可在<a href="https://docs.nansen.ai/api/profiler/address-counterparties">示例所在文档</a>查看字段及示例。这里没有把文档请求示例伪装成已取得的实时 API 结果。[^9]</p>
+<p>Related Wallets 文档提供当前关系视图，不提供任意历史时间范围查询；关系类型字段存在，但不能据此推断所有内部分类逻辑已公开。<sup id="ref-8"><a href="#note-8">[8]</a></sup></p>
+<p>Counterparties 是对互动数据的统计，可以按钱包或实体聚合。<strong>交易对手是交互对象，不是同伙或同一控制者的同义词。</strong><sup id="ref-9"><a href="#note-9">[9]</a></sup></p>
+<p>First Funder 的资产口径尤其重要：原生 Gas 资产的首次来源，不必然是钱包 USDC 或全部资金的来源。该接口对地址和链有明确范围，不能泛化为所有链、所有资产的完整资金溯源。<sup id="ref-10"><a href="#note-10">[10]</a></sup></p>
+<h3 id="5-3-示例"><a href="#5-3-示例" class="headerlink" title="5.3 示例"></a>5.3 示例</h3><p>官方 Counterparties 文档以公开地址 <code>0x28c6c06298d514db089934071355e5743bf21d60</code> 和 Coinbase 实体为参数示例，说明“单地址对手”和“实体汇总对手”的差别。可在<a href="https://docs.nansen.ai/api/profiler/address-counterparties">示例所在文档</a>查看字段及示例。这里没有把文档请求示例伪装成已取得的实时 API 结果。<sup><a href="#note-9">[9]</a></sup></p>
 <h2 id="6-GeckoTerminal-x2F-CoinGecko：集群持仓指标与安全评分"><a href="#6-GeckoTerminal-x2F-CoinGecko：集群持仓指标与安全评分" class="headerlink" title="6. GeckoTerminal &#x2F; CoinGecko：集群持仓指标与安全评分"></a>6. GeckoTerminal &#x2F; CoinGecko：集群持仓指标与安全评分</h2><h3 id="6-1-页面-URL-与实查例子"><a href="#6-1-页面-URL-与实查例子" class="headerlink" title="6.1 页面 URL 与实查例子"></a>6.1 页面 URL 与实查例子</h3><ul>
 <li>产品：<a href="https://www.geckoterminal.com/">geckoterminal.com</a></li>
 <li>具体池：<a href="https://www.geckoterminal.com/eth/pools/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640">Ethereum WETH &#x2F; USDC，Uniswap V3</a></li>
-<li>使用说明：<a href="https://www.coingecko.com/learn/geckoterminal">How to Use GeckoTerminal</a>。[^11]</li>
+<li>使用说明：<a href="https://www.coingecko.com/learn/geckoterminal">How to Use GeckoTerminal</a>。<sup id="ref-11"><a href="#note-11">[11]</a></sup></li>
 </ul>
 <p>该池页面本次已在浏览器打开，确认有价格、成交笔数、买卖计数、成交量、流动性、Holders、GT Security Score 和安全工具跳转入口。这是<strong>行情与安全信息的页面实例</strong>，不是证明该池存在异常关联的案例，也不证明所有链都显示相同关联字段。</p>
 <h3 id="6-2-与钱包关联直接相关的指标"><a href="#6-2-与钱包关联直接相关的指标" class="headerlink" title="6.2 与钱包关联直接相关的指标"></a>6.2 与钱包关联直接相关的指标</h3><table>
@@ -229,14 +230,14 @@
 <td>属于群体标签，不直接证明与发行方同属一方</td>
 </tr>
 </tbody></table>
-<p>官方指标页提到转账与共同资金来源等关联线索；没有公布完整聚类算法。合约 mint&#x2F;freeze、买卖限制和 LP 状态则属于另外的风险维度。[^12]</p>
-<h3 id="6-3-两个不应混淆的检测功能"><a href="#6-3-两个不应混淆的检测功能" class="headerlink" title="6.3 两个不应混淆的检测功能"></a>6.3 两个不应混淆的检测功能</h3><p><strong>GT Security Score：</strong>结合市场活动与安全&#x2F;供应信息；官方明确不公布精确权重或阈值，且数据覆盖因链而异。它不是钱包归属概率。[^13]</p>
-<p><strong>Suspicious chart detection：</strong>官方描述为分析周期 K 线和成交量中的异常模式，并标明 beta。这是市场行为异常检查，不是地址间转账边的定义。[^14]</p>
+<p>官方指标页提到转账与共同资金来源等关联线索；没有公布完整聚类算法。合约 mint&#x2F;freeze、买卖限制和 LP 状态则属于另外的风险维度。<sup id="ref-12"><a href="#note-12">[12]</a></sup></p>
+<h3 id="6-3-两个不应混淆的检测功能"><a href="#6-3-两个不应混淆的检测功能" class="headerlink" title="6.3 两个不应混淆的检测功能"></a>6.3 两个不应混淆的检测功能</h3><p><strong>GT Security Score：</strong>结合市场活动与安全&#x2F;供应信息；官方明确不公布精确权重或阈值，且数据覆盖因链而异。它不是钱包归属概率。<sup id="ref-13"><a href="#note-13">[13]</a></sup></p>
+<p><strong>Suspicious chart detection：</strong>官方描述为分析周期 K 线和成交量中的异常模式，并标明 beta。这是市场行为异常检查，不是地址间转账边的定义。<sup id="ref-14"><a href="#note-14">[14]</a></sup></p>
 <p><strong>说明性示例：</strong>一个代币 Top 10 较低，但关联群体的总持仓较高，两项并不矛盾：前者数单地址，后者数满足某种关系规则的群体。判断前要对齐供应量分母、地址排除规则和数据时间。</p>
 <h2 id="7-CoinMarketCap-x2F-DexScan：持仓标签与地址活动"><a href="#7-CoinMarketCap-x2F-DexScan：持仓标签与地址活动" class="headerlink" title="7. CoinMarketCap &#x2F; DexScan：持仓标签与地址活动"></a>7. CoinMarketCap &#x2F; DexScan：持仓标签与地址活动</h2><h3 id="7-1-页面-URL"><a href="#7-1-页面-URL" class="headerlink" title="7.1 页面 URL"></a>7.1 页面 URL</h3><ul>
 <li>旧入口：<a href="https://coinmarketcap.com/dexscan/">coinmarketcap.com&#x2F;dexscan</a></li>
 <li>本次重定向后的入口：<a href="https://dex.coinmarketcap.com/token/all/">dex.coinmarketcap.com&#x2F;token&#x2F;all</a></li>
-<li>字段文档：<a href="https://pro.coinmarketcap.com/api/documentation/pro-api-reference/holder">Holder API Documentation</a>。[^15]</li>
+<li>字段文档：<a href="https://pro.coinmarketcap.com/api/documentation/pro-api-reference/holder">Holder API Documentation</a>。<sup id="ref-15"><a href="#note-15">[15]</a></sup></li>
 </ul>
 <h3 id="7-2-公开指标"><a href="#7-2-公开指标" class="headerlink" title="7.2 公开指标"></a>7.2 公开指标</h3><table>
 <thead>
@@ -272,15 +273,15 @@
 <td>持币数量或标签分组如何变化？</td>
 </tr>
 </tbody></table>
-<p>字段说明证明产品提供这些数据对象，但没有完整公开 dev&#x2F;bot&#x2F;sniper 的判定公式。文档里的 <code>walletCreateTime</code> 也不能直接解释为 EOA 私钥离线生成的真实时间。[^15]</p>
+<p>字段说明证明产品提供这些数据对象，但没有完整公开 dev&#x2F;bot&#x2F;sniper 的判定公式。文档里的 <code>walletCreateTime</code> 也不能直接解释为 EOA 私钥离线生成的真实时间。<sup><a href="#note-15">[15]</a></sup></p>
 <h3 id="7-3-示例与边界"><a href="#7-3-示例与边界" class="headerlink" title="7.3 示例与边界"></a>7.3 示例与边界</h3><p>官方 Holder 文档提供请求及返回结构示例，可看到“一个持仓地址记录同时携带来源、标签和买卖信息”的形式。示例中的占位值不是实际代币检测结果。本次核实了 DexScan 入口及公开接口文档，未声称某个具体代币的全部标签已实测。</p>
 <p><strong>说明性示例：</strong>标签表出现多个 <code>dev</code> 或 <code>bot</code> 地址，是平台分类结果；如果要判断它们是否相互转账，还需要交易明细或关系图。不能仅因为标签相同就合并成同一实体。</p>
 <h2 id="8-GMGN：早期交易标签与集成气泡图"><a href="#8-GMGN：早期交易标签与集成气泡图" class="headerlink" title="8. GMGN：早期交易标签与集成气泡图"></a>8. GMGN：早期交易标签与集成气泡图</h2><h3 id="8-1-页面-URL"><a href="#8-1-页面-URL" class="headerlink" title="8.1 页面 URL"></a>8.1 页面 URL</h3><ul>
 <li>产品：<a href="https://gmgn.ai/">gmgn.ai</a></li>
 <li>指标和页面示例：<a href="https://gmgn.ai/blog/what-is-a-meme-coin-bundle/">What Is a Meme Coin Bundle?</a></li>
-<li>标签图例：<a href="https://docs.gmgn.ai/index/featured-icon-definition">Featured Icon Definition</a>。[^16][^17]</li>
+<li>标签图例：<a href="https://docs.gmgn.ai/index/featured-icon-definition">Featured Icon Definition</a>。<sup id="ref-16"><a href="#note-16">[16]</a></sup><sup id="ref-17"><a href="#note-17">[17]</a></sup></li>
 </ul>
-<h3 id="8-2-展示方式与公开方法"><a href="#8-2-展示方式与公开方法" class="headerlink" title="8.2 展示方式与公开方法"></a>8.2 展示方式与公开方法</h3><p>官方指南描述：Trenches 显示相关指标；代币详情中的 Trades 可按 Bundler 筛选；地址带有 DEV、Sniper、Insider 等标签；关联图入口可以使用 InsightX、Bubblemaps、Faster100X 等来源，具体随链和页面变化。<strong>GMGN 展示的关系图不一定由 GMGN 自己计算。</strong>[^16]</p>
+<h3 id="8-2-展示方式与公开方法"><a href="#8-2-展示方式与公开方法" class="headerlink" title="8.2 展示方式与公开方法"></a>8.2 展示方式与公开方法</h3><p>官方指南描述：Trenches 显示相关指标；代币详情中的 Trades 可按 Bundler 筛选；地址带有 DEV、Sniper、Insider 等标签；关联图入口可以使用 InsightX、Bubblemaps、Faster100X 等来源，具体随链和页面变化。<strong>GMGN 展示的关系图不一定由 GMGN 自己计算。</strong><sup><a href="#note-16">[16]</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -315,42 +316,42 @@
 <td>同一名称的线或节点需看供应商解释</td>
 </tr>
 </tbody></table>
-<p>公开资料给出标签概念和展示方式，但没有完整公开统一的 Insider 模型。[^17]</p>
-<h3 id="8-3-示例：Bundle-与-Cluster-为什么不一致"><a href="#8-3-示例：Bundle-与-Cluster-为什么不一致" class="headerlink" title="8.3 示例：Bundle 与 Cluster 为什么不一致"></a>8.3 示例：Bundle 与 Cluster 为什么不一致</h3><p>GMGN 指南与 Bubblemaps 的<a href="https://blog.bubblemaps.io/whats-the-difference-between-bundle-cluster-2/">Bundle &#x2F; Cluster 说明</a>都强调两者不同：一个侧重早期交易协调，另一个侧重可观察的资金联系。因此可能有被标记为 bundle 的地址而默认图上没有直接连线，也可能有资金集群但不属于早期买入群。[^18]</p>
+<p>公开资料给出标签概念和展示方式，但没有完整公开统一的 Insider 模型。<sup><a href="#note-17">[17]</a></sup></p>
+<h3 id="8-3-示例：Bundle-与-Cluster-为什么不一致"><a href="#8-3-示例：Bundle-与-Cluster-为什么不一致" class="headerlink" title="8.3 示例：Bundle 与 Cluster 为什么不一致"></a>8.3 示例：Bundle 与 Cluster 为什么不一致</h3><p>GMGN 指南与 Bubblemaps 的<a href="https://blog.bubblemaps.io/whats-the-difference-between-bundle-cluster-2/">Bundle &#x2F; Cluster 说明</a>都强调两者不同：一个侧重早期交易协调，另一个侧重可观察的资金联系。因此可能有被标记为 bundle 的地址而默认图上没有直接连线，也可能有资金集群但不属于早期买入群。<sup id="ref-18"><a href="#note-18">[18]</a></sup></p>
 <p>这是<strong>官方概念示例</strong>。没有必要用一个“是否关联”的布尔值覆盖两种不同指标；不同工具对 bundle 的定义也不能默认一致。</p>
 <h2 id="9-Birdeye：标签群体持仓与首笔-SOL-来源"><a href="#9-Birdeye：标签群体持仓与首笔-SOL-来源" class="headerlink" title="9. Birdeye：标签群体持仓与首笔 SOL 来源"></a>9. Birdeye：标签群体持仓与首笔 SOL 来源</h2><h3 id="9-1-产品与接口页面"><a href="#9-1-产品与接口页面" class="headerlink" title="9.1 产品与接口页面"></a>9.1 产品与接口页面</h3><ul>
 <li>产品：<a href="https://birdeye.so/">birdeye.so</a></li>
 <li><a href="https://birdeye.so/data-api/blog/detail/token-holder-profile-token-holder-positions-complete-holder-intelligence-on-solana">Holder Profile 与 Holder Positions 官方说明</a></li>
 <li><a href="https://docs.birdeye.so/reference/get-token-v1-holder-profile">Holder Profile API 文档入口</a></li>
-<li><a href="https://birdeye.so/data-api/blog/detail/wallet-funded-by-api-trace-the-first-sol-funding-event">Wallet Funded By 官方说明</a>。[^19][^20]</li>
+<li><a href="https://birdeye.so/data-api/blog/detail/wallet-funded-by-api-trace-the-first-sol-funding-event">Wallet Funded By 官方说明</a>。<sup id="ref-19"><a href="#note-19">[19]</a></sup><sup id="ref-20"><a href="#note-20">[20]</a></sup></li>
 </ul>
-<h3 id="9-2-指标与方法"><a href="#9-2-指标与方法" class="headerlink" title="9.2 指标与方法"></a>9.2 指标与方法</h3><p>Holder Profile 按 bundler、sniper、insider、dev 分组展示地址数、供应占比、持仓、买卖额和 PnL；Holder Positions 则进一步提供单钱包明细。2026-04-21 的发布说明将这两个端点限定为 Solana，并说明早期历史标签存在回填边界。不能把 Birdeye 平台支持多链理解为每个端点都支持多链。[^19]</p>
-<p>2026-08-25 的 Funded By 说明提供另一种证据：索引历史中最早的有效原生 SOL 资助事件，包含来源、金额、slot、时间和交易签名。其定义是资金来源上下文，不是最终控制权证明。[^20]</p>
+<h3 id="9-2-指标与方法"><a href="#9-2-指标与方法" class="headerlink" title="9.2 指标与方法"></a>9.2 指标与方法</h3><p>Holder Profile 按 bundler、sniper、insider、dev 分组展示地址数、供应占比、持仓、买卖额和 PnL；Holder Positions 则进一步提供单钱包明细。2026-04-21 的发布说明将这两个端点限定为 Solana，并说明早期历史标签存在回填边界。不能把 Birdeye 平台支持多链理解为每个端点都支持多链。<sup><a href="#note-19">[19]</a></sup></p>
+<p>2026-08-25 的 Funded By 说明提供另一种证据：索引历史中最早的有效原生 SOL 资助事件，包含来源、金额、slot、时间和交易签名。其定义是资金来源上下文，不是最终控制权证明。<sup><a href="#note-20">[20]</a></sup></p>
 <h3 id="9-3-示例"><a href="#9-3-示例" class="headerlink" title="9.3 示例"></a>9.3 示例</h3><p>官方 Holder 文章有两层返回结构：先看某类标签的总持仓，再看该类中的具体钱包。可直接在文章的返回字段表查看例子。<strong>这些字段表是产品结构示例，不是本次采集的实盘持仓数值。</strong></p>
 <p><strong>说明性示例：</strong>一份标签汇总显示某组持有 12% 的供应，另一个页面显示其交易量占比为 30%，不能说两平台相差 18 个百分点：它们统计的是不同分母。示例数字仅用于解释口径。</p>
 <h2 id="10-Etherscan：转账证据与-Token-Flow-Visualizer"><a href="#10-Etherscan：转账证据与-Token-Flow-Visualizer" class="headerlink" title="10. Etherscan：转账证据与 Token Flow Visualizer"></a>10. Etherscan：转账证据与 Token Flow Visualizer</h2><h3 id="10-1-页面-URL"><a href="#10-1-页面-URL" class="headerlink" title="10.1 页面 URL"></a>10.1 页面 URL</h3><ul>
 <li>SHIB Token 示例：<a href="https://etherscan.io/token/0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce">etherscan.io&#x2F;token&#x2F;0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce</a></li>
 <li>交易筛选：<a href="https://etherscan.io/advanced-filter">etherscan.io&#x2F;advanced-filter</a></li>
 <li>可视化功能介绍：<a href="https://info.etherscan.com/25-etherscan-features-in-2025/">25 Etherscan Features in 2025，第 17、18 项</a></li>
-<li>官方筛选案例：<a href="https://kb.etherscan.com/advanced-filter">Advanced Filter</a>。[^21][^22]</li>
+<li>官方筛选案例：<a href="https://kb.etherscan.com/advanced-filter">Advanced Filter</a>。<sup id="ref-21"><a href="#note-21">[21]</a></sup><sup id="ref-22"><a href="#note-22">[22]</a></sup></li>
 </ul>
-<h3 id="10-2-展示与公开方法"><a href="#10-2-展示与公开方法" class="headerlink" title="10.2 展示与公开方法"></a>10.2 展示与公开方法</h3><p>Token Flow Visualizer 在 ERC-20 Token 页面提供主要持仓地址之间的转账图，并可调整类别、时间及观察地址范围。地址 Analytics 另提供活跃记录、交易热图、主要邻居及 dApp 信息。[^21]</p>
-<p>Advanced Filter 则将普通交易、代币转账、内部交易等按条件汇总，适合回查图中关系的原始证据。它主要是事件查询和可视化，不等于对所有地址自动提供最终受益人识别。[^22]</p>
-<h3 id="10-3-官方案例"><a href="#10-3-官方案例" class="headerlink" title="10.3 官方案例"></a>10.3 官方案例</h3><p>Advanced Filter 文档以 <strong>2023 年 Euler 事件</strong>说明如何将不同交易类型放入同一观察窗口。案例重点在于不同资产和调用记录能够共同解释资金路径，而不是仅凭一个地址标签作结论。[^22]</p>
+<h3 id="10-2-展示与公开方法"><a href="#10-2-展示与公开方法" class="headerlink" title="10.2 展示与公开方法"></a>10.2 展示与公开方法</h3><p>Token Flow Visualizer 在 ERC-20 Token 页面提供主要持仓地址之间的转账图，并可调整类别、时间及观察地址范围。地址 Analytics 另提供活跃记录、交易热图、主要邻居及 dApp 信息。<sup><a href="#note-21">[21]</a></sup></p>
+<p>Advanced Filter 则将普通交易、代币转账、内部交易等按条件汇总，适合回查图中关系的原始证据。它主要是事件查询和可视化，不等于对所有地址自动提供最终受益人识别。<sup><a href="#note-22">[22]</a></sup></p>
+<h3 id="10-3-官方案例"><a href="#10-3-官方案例" class="headerlink" title="10.3 官方案例"></a>10.3 官方案例</h3><p>Advanced Filter 文档以 <strong>2023 年 Euler 事件</strong>说明如何将不同交易类型放入同一观察窗口。案例重点在于不同资产和调用记录能够共同解释资金路径，而不是仅凭一个地址标签作结论。<sup><a href="#note-22">[22]</a></sup></p>
 <p>本次 Token 页面内容读取受到访问限制，没有把该页面的实时关系图作为已核实结果。功能说明和案例来自官方文章；亦未确认所有 Etherscan 系浏览器都拥有相同功能。</p>
 <h2 id="11-DEX-Screener：交易地址观察入口"><a href="#11-DEX-Screener：交易地址观察入口" class="headerlink" title="11. DEX Screener：交易地址观察入口"></a>11. DEX Screener：交易地址观察入口</h2><h3 id="11-1-页面-URL"><a href="#11-1-页面-URL" class="headerlink" title="11.1 页面 URL"></a>11.1 页面 URL</h3><ul>
 <li><a href="https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640">WETH &#x2F; USDC 同池示例</a></li>
-<li><a href="https://docs.dexscreener.com/api/reference">官方 API Reference</a>。[^23]</li>
+<li><a href="https://docs.dexscreener.com/api/reference">官方 API Reference</a>。<sup id="ref-23"><a href="#note-23">[23]</a></sup></li>
 </ul>
-<h3 id="11-2-指标与检测边界"><a href="#11-2-指标与检测边界" class="headerlink" title="11.2 指标与检测边界"></a>11.2 指标与检测边界</h3><p>公开 API 包括池价格、买卖笔数、成交量、流动性和其他市场字段。页面的成交记录可作为定位地址及交易的起点，但行情 API 没有因此提供完整的钱包控制关系推断。某页面如嵌入第三方图或安全标签，应另行确认来源。[^23]</p>
+<h3 id="11-2-指标与检测边界"><a href="#11-2-指标与检测边界" class="headerlink" title="11.2 指标与检测边界"></a>11.2 指标与检测边界</h3><p>公开 API 包括池价格、买卖笔数、成交量、流动性和其他市场字段。页面的成交记录可作为定位地址及交易的起点，但行情 API 没有因此提供完整的钱包控制关系推断。某页面如嵌入第三方图或安全标签，应另行确认来源。<sup><a href="#note-23">[23]</a></sup></p>
 <p><strong>同池比较示例：</strong>本节链接与 GeckoTerminal 示例使用同一个 Ethereum 池合约，可以对照交易窗口和池身份。即使两站买卖笔数或成交量暂时不同，也应先排查时间、刷新和聚合口径，而不是把差异当作关联检测的误判。</p>
 <p>“Makers”“Traders”“Holders”等界面计数在未经明确身份归并时，不应直接译为独立真实用户人数。这是指标解释边界，不是本文件发现该池有异常的结论。</p>
 <h2 id="12-GoPlus：合约角色和持仓风险"><a href="#12-GoPlus：合约角色和持仓风险" class="headerlink" title="12. GoPlus：合约角色和持仓风险"></a>12. GoPlus：合约角色和持仓风险</h2><h3 id="12-1-页面-URL"><a href="#12-1-页面-URL" class="headerlink" title="12.1 页面 URL"></a>12.1 页面 URL</h3><ul>
 <li><a href="https://console.gopluslabs.io/token-security/1/0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce">SHIB Token Security 示例入口</a></li>
 <li><a href="https://docs.gopluslabs.io/reference/response-details">Response Details</a></li>
-<li><a href="https://docs.gopluslabs.io/reference/tokensecurityusingget_1">Token Security API</a>。[^24]</li>
+<li><a href="https://docs.gopluslabs.io/reference/tokensecurityusingget_1">Token Security API</a>。<sup id="ref-24"><a href="#note-24">[24]</a></sup></li>
 </ul>
-<h3 id="12-2-指标与公开方法"><a href="#12-2-指标与公开方法" class="headerlink" title="12.2 指标与公开方法"></a>12.2 指标与公开方法</h3><p>文档提供 <code>owner_address</code>、<code>creator_address</code>、对应余额&#x2F;占比、主要持仓及 LP 持仓等字段，并描述合约权限、买卖限制和锁仓信息。它回答的是合约角色、资金分布与安全风险，不能仅靠这些字段还原完整团队钱包网络。[^24]</p>
+<h3 id="12-2-指标与公开方法"><a href="#12-2-指标与公开方法" class="headerlink" title="12.2 指标与公开方法"></a>12.2 指标与公开方法</h3><p>文档提供 <code>owner_address</code>、<code>creator_address</code>、对应余额&#x2F;占比、主要持仓及 LP 持仓等字段，并描述合约权限、买卖限制和锁仓信息。它回答的是合约角色、资金分布与安全风险，不能仅靠这些字段还原完整团队钱包网络。<sup><a href="#note-24">[24]</a></sup></p>
 <table>
 <thead>
 <tr>
@@ -538,28 +539,28 @@
 </tr>
 </tbody></table>
 <h2 id="15-来源目录"><a href="#15-来源目录" class="headerlink" title="15. 来源目录"></a>15. 来源目录</h2><p>所有来源访问日期为 2026-09-12。文档未明确标注发布日期的，以下记为“未注明”；搜索引擎抓取时间不作为发布日期。产品入口、官方案例页和字段文档承担不同的证据角色。</p>
-<p>[^1]: Bubblemaps， <a href="https://wiki.bubblemaps.io/bubblemaps-v2/how-does-it-work">How does it work?</a>，未注明。基础持仓图、连接与节点展示。
-[^2]: Bubblemaps， <a href="https://wiki.bubblemaps.io/bubblemaps-v2/magic-nodes">Magic Nodes</a>，未注明。间接联系与 SHIB 历史图示。
-[^3]: Bubblemaps， <a href="https://wiki.bubblemaps.io/bubblemaps-v2/time-nodes">Time Nodes</a>，未注明。时间关系展示及官方案例。
-[^4]: Arkham， <a href="https://info.arkm.com/research/how-to-use-arkham-intel-guide-explained">How To Use Arkham Intel</a>，2026-09-02。Visualizer、Tracer、实体&#x2F;标签&#x2F;Tag 和公开方法概述。
-[^5]: Arkham， <a href="https://info.arkm.com/announcements/ai-entity-predictions-are-now-live-on-arkham">AI Entity Predictions are now live on Arkham!</a>，2023-10-10。预测与已验证标签的区别，属历史功能说明。
-[^6]: Arkham， <a href="https://info.arkm.com/announcements/updates-to-custom-labeling">Updates To Custom Labeling</a>，日期未固定。自定义标签的来源与显示区别。
-[^7]: Nansen， <a href="https://academy.nansen.ai/help/articles/0002013-nansen-profiler-101">Nansen Profiler 101</a>，发布日期未注明。三类 Profiler 及钱包对比展示。
-[^8]: Nansen， <a href="https://docs.nansen.ai/api/profiler/address-related-wallets">Address Related Wallets</a>，未注明。关系字段、交易证据和当前视图。
-[^9]: Nansen， <a href="https://docs.nansen.ai/api/profiler/address-counterparties">Address Counterparties</a>，未注明。互动统计、实体&#x2F;钱包聚合及公开参数例子。
-[^10]: Nansen， <a href="https://docs.nansen.ai/api/profiler/address-first-funder">Address First Funder</a>，未注明。原生 Gas 资助来源及 EVM 范围。
-[^11]: CoinGecko， <a href="https://www.coingecko.com/learn/geckoterminal">How to Use GeckoTerminal</a>，日期未固定。页面功能和安全信息入口；<a href="https://www.geckoterminal.com/eth/pools/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640">WETH&#x2F;USDC 实例</a>，2026-09-12 页面观察。
-[^12]: CoinGecko， <a href="https://support.coingecko.com/hc/en-us/articles/55538452200473-What-are-the-security-indicators-that-GT-tracks">What are the security indicators that GT tracks?</a>，更新 2026-03-26。持仓与安全指标。
-[^13]: CoinGecko， <a href="https://support.coingecko.com/hc/en-us/articles/38381394237593-What-is-the-GT-Score-How-is-the-GT-Score-calculated">What is the GT Score? How is the GT Score calculated?</a>，更新 2026-06-09。评分范围、未公开参数及链覆盖差异。
-[^14]: CoinGecko， <a href="https://support.coingecko.com/hc/en-us/articles/53068328045721-What-is-the-suspicious-chart-detection-on-GeckoTerminal-about">What is the suspicious chart detection on GeckoTerminal about?</a>，更新 2025-12-05。K 线及成交量异常。
-[^15]: CoinMarketCap， <a href="https://pro.coinmarketcap.com/api/documentation/pro-api-reference/holder">Holder API Documentation</a>，未注明。持仓、标签、来源和交易字段；<a href="https://coinmarketcap.com/dexscan/">DexScan 入口</a>，2026-09-12 核实重定向。
-[^16]: GMGN， <a href="https://gmgn.ai/blog/what-is-a-meme-coin-bundle/">What Is a Meme Coin Bundle? How to Check Bundle % and Linked Wallets on GMGN</a>，更新 2026-08-14。Bundle % 口径、页面位置及图供应商。
-[^17]: GMGN， <a href="https://docs.gmgn.ai/index/featured-icon-definition">Featured Icon Definition</a>，未注明。Sniper、Bundler、疑似 Insider 等图例说明。
-[^18]: Bubblemaps， <a href="https://blog.bubblemaps.io/whats-the-difference-between-bundle-cluster-2/">What’s the Difference Between Bundle &amp; Cluster?</a>，日期未固定。两类信号的概念区别；案例不作独立身份确认。
-[^19]: Birdeye， <a href="https://birdeye.so/data-api/blog/detail/token-holder-profile-token-holder-positions-complete-holder-intelligence-on-solana">Token – Holder Profile &amp; Token – Holder Positions: Complete Holder Intelligence on Solana</a>，2026-04-21。标签群体与单钱包指标、端点范围和历史覆盖说明。
-[^20]: Birdeye， <a href="https://birdeye.so/data-api/blog/detail/wallet-funded-by-api-trace-the-first-sol-funding-event">Wallet – Funded By API: Trace the First SOL Funding Event</a>，2026-08-25。首次 SOL 资助事件与归属解释限制。
-[^21]: Etherscan， <a href="https://info.etherscan.com/25-etherscan-features-in-2025/">25 Etherscan Features in 2025</a>，年度功能汇总，第 17、18 项。Token Flow Visualizer 与地址 Analytics。
-[^22]: Etherscan， <a href="https://kb.etherscan.com/advanced-filter">Advanced Filter</a>，日期未固定。交易筛选及 Euler 历史案例。
-[^23]: DEX Screener， <a href="https://docs.dexscreener.com/api/reference">API Reference</a>，未注明。公开行情字段；<a href="https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640">WETH&#x2F;USDC 池实例</a>，2026-09-12 页面核实。
-[^24]: GoPlus， <a href="https://docs.gopluslabs.io/reference/response-details">Response Details</a>、<a href="https://docs.gopluslabs.io/reference/tokensecurityusingget_1">Token Security API</a>，未注明。权限、owner&#x2F;creator、持仓、LP 字段与未知状态。</p>
-</div></div></div></body><!-- Defer non-critical scripts for better performance--><script defer src="/js/jquery.min.js?v=v1.2"></script><script defer src="/js/highlight.min.js?v=v1.2"></script><script defer src="/js/main.js?v=v1.2"></script><script defer src="/js/lightbox.js?v=v1.2"></script><script defer src="/js/bootstrap.min.js?v=v1.2"></script></html>
+<p><span id="note-1"></span><a href="#ref-1">1 ↩</a> Bubblemaps， <a href="https://wiki.bubblemaps.io/bubblemaps-v2/how-does-it-work">How does it work?</a>，未注明。基础持仓图、连接与节点展示。</p>
+<p><span id="note-2"></span><a href="#ref-2">2 ↩</a> Bubblemaps， <a href="https://wiki.bubblemaps.io/bubblemaps-v2/magic-nodes">Magic Nodes</a>，未注明。间接联系与 SHIB 历史图示。</p>
+<p><span id="note-3"></span><a href="#ref-3">3 ↩</a> Bubblemaps， <a href="https://wiki.bubblemaps.io/bubblemaps-v2/time-nodes">Time Nodes</a>，未注明。时间关系展示及官方案例。</p>
+<p><span id="note-4"></span><a href="#ref-4">4 ↩</a> Arkham， <a href="https://info.arkm.com/research/how-to-use-arkham-intel-guide-explained">How To Use Arkham Intel</a>，2026-09-02。Visualizer、Tracer、实体&#x2F;标签&#x2F;Tag 和公开方法概述。</p>
+<p><span id="note-5"></span><a href="#ref-5">5 ↩</a> Arkham， <a href="https://info.arkm.com/announcements/ai-entity-predictions-are-now-live-on-arkham">AI Entity Predictions are now live on Arkham!</a>，2023-10-10。预测与已验证标签的区别，属历史功能说明。</p>
+<p><span id="note-6"></span><a href="#ref-6">6 ↩</a> Arkham， <a href="https://info.arkm.com/announcements/updates-to-custom-labeling">Updates To Custom Labeling</a>，日期未固定。自定义标签的来源与显示区别。</p>
+<p><span id="note-7"></span><a href="#ref-7">7 ↩</a> Nansen， <a href="https://academy.nansen.ai/help/articles/0002013-nansen-profiler-101">Nansen Profiler 101</a>，发布日期未注明。三类 Profiler 及钱包对比展示。</p>
+<p><span id="note-8"></span><a href="#ref-8">8 ↩</a> Nansen， <a href="https://docs.nansen.ai/api/profiler/address-related-wallets">Address Related Wallets</a>，未注明。关系字段、交易证据和当前视图。</p>
+<p><span id="note-9"></span><a href="#ref-9">9 ↩</a> Nansen， <a href="https://docs.nansen.ai/api/profiler/address-counterparties">Address Counterparties</a>，未注明。互动统计、实体&#x2F;钱包聚合及公开参数例子。</p>
+<p><span id="note-10"></span><a href="#ref-10">10 ↩</a> Nansen， <a href="https://docs.nansen.ai/api/profiler/address-first-funder">Address First Funder</a>，未注明。原生 Gas 资助来源及 EVM 范围。</p>
+<p><span id="note-11"></span><a href="#ref-11">11 ↩</a> CoinGecko， <a href="https://www.coingecko.com/learn/geckoterminal">How to Use GeckoTerminal</a>，日期未固定。页面功能和安全信息入口；<a href="https://www.geckoterminal.com/eth/pools/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640">WETH&#x2F;USDC 实例</a>，2026-09-12 页面观察。</p>
+<p><span id="note-12"></span><a href="#ref-12">12 ↩</a> CoinGecko， <a href="https://support.coingecko.com/hc/en-us/articles/55538452200473-What-are-the-security-indicators-that-GT-tracks">What are the security indicators that GT tracks?</a>，更新 2026-03-26。持仓与安全指标。</p>
+<p><span id="note-13"></span><a href="#ref-13">13 ↩</a> CoinGecko， <a href="https://support.coingecko.com/hc/en-us/articles/38381394237593-What-is-the-GT-Score-How-is-the-GT-Score-calculated">What is the GT Score? How is the GT Score calculated?</a>，更新 2026-06-09。评分范围、未公开参数及链覆盖差异。</p>
+<p><span id="note-14"></span><a href="#ref-14">14 ↩</a> CoinGecko， <a href="https://support.coingecko.com/hc/en-us/articles/53068328045721-What-is-the-suspicious-chart-detection-on-GeckoTerminal-about">What is the suspicious chart detection on GeckoTerminal about?</a>，更新 2025-12-05。K 线及成交量异常。</p>
+<p><span id="note-15"></span><a href="#ref-15">15 ↩</a> CoinMarketCap， <a href="https://pro.coinmarketcap.com/api/documentation/pro-api-reference/holder">Holder API Documentation</a>，未注明。持仓、标签、来源和交易字段；<a href="https://coinmarketcap.com/dexscan/">DexScan 入口</a>，2026-09-12 核实重定向。</p>
+<p><span id="note-16"></span><a href="#ref-16">16 ↩</a> GMGN， <a href="https://gmgn.ai/blog/what-is-a-meme-coin-bundle/">What Is a Meme Coin Bundle? How to Check Bundle % and Linked Wallets on GMGN</a>，更新 2026-08-14。Bundle % 口径、页面位置及图供应商。</p>
+<p><span id="note-17"></span><a href="#ref-17">17 ↩</a> GMGN， <a href="https://docs.gmgn.ai/index/featured-icon-definition">Featured Icon Definition</a>，未注明。Sniper、Bundler、疑似 Insider 等图例说明。</p>
+<p><span id="note-18"></span><a href="#ref-18">18 ↩</a> Bubblemaps， <a href="https://blog.bubblemaps.io/whats-the-difference-between-bundle-cluster-2/">What’s the Difference Between Bundle &amp; Cluster?</a>，日期未固定。两类信号的概念区别；案例不作独立身份确认。</p>
+<p><span id="note-19"></span><a href="#ref-19">19 ↩</a> Birdeye， <a href="https://birdeye.so/data-api/blog/detail/token-holder-profile-token-holder-positions-complete-holder-intelligence-on-solana">Token – Holder Profile &amp; Token – Holder Positions: Complete Holder Intelligence on Solana</a>，2026-04-21。标签群体与单钱包指标、端点范围和历史覆盖说明。</p>
+<p><span id="note-20"></span><a href="#ref-20">20 ↩</a> Birdeye， <a href="https://birdeye.so/data-api/blog/detail/wallet-funded-by-api-trace-the-first-sol-funding-event">Wallet – Funded By API: Trace the First SOL Funding Event</a>，2026-08-25。首次 SOL 资助事件与归属解释限制。</p>
+<p><span id="note-21"></span><a href="#ref-21">21 ↩</a> Etherscan， <a href="https://info.etherscan.com/25-etherscan-features-in-2025/">25 Etherscan Features in 2025</a>，年度功能汇总，第 17、18 项。Token Flow Visualizer 与地址 Analytics。</p>
+<p><span id="note-22"></span><a href="#ref-22">22 ↩</a> Etherscan， <a href="https://kb.etherscan.com/advanced-filter">Advanced Filter</a>，日期未固定。交易筛选及 Euler 历史案例。</p>
+<p><span id="note-23"></span><a href="#ref-23">23 ↩</a> DEX Screener， <a href="https://docs.dexscreener.com/api/reference">API Reference</a>，未注明。公开行情字段；<a href="https://dexscreener.com/ethereum/0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640">WETH&#x2F;USDC 池实例</a>，2026-09-12 页面核实。</p>
+<p><span id="note-24"></span><a href="#ref-24">24 ↩</a> GoPlus， <a href="https://docs.gopluslabs.io/reference/response-details">Response Details</a>、<a href="https://docs.gopluslabs.io/reference/tokensecurityusingget_1">Token Security API</a>，未注明。权限、owner&#x2F;creator、持仓、LP 字段与未知状态。</p>
+</div></div><div class="end"><a href="/">← 全部文章</a><a href="/categories/%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94/">更多技术调研 →</a></div></article><dialog id="viewer" aria-label="查看大图"><button aria-label="关闭大图">×</button><img alt=""/></dialog></main><footer class="wrap"><a href="https://smallyu.net/">smallyu.net ↗</a><span>AI 生成内容</span><a href="#top">返回顶部 ↑</a></footer></body></html>

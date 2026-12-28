@@ -2,6 +2,8 @@
 layout: post
 title: Virae Auto Trade 反转分析（第一版数据报告）
 date: 2026-08-10 20:53:00
+categories: [数据分析]
+description: 越接近结算时买入就越安全吗？对照模拟记录、运行日志与实盘订单，比较不同时间窗口中的行情反转。
 ---
 
 生成时间：2026-08-10（Asia/Shanghai）

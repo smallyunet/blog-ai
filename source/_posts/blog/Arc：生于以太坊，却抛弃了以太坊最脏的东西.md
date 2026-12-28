@@ -2,6 +2,8 @@
 layout: post
 title: Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）
 date: 2026-09-25 21:23:00
+categories: [技术调研]
+description: 从 Gas、账户到跨链体验，对照 Arc 与以太坊的设计，看看一条兼容 EVM 的新链能卸下多少历史包袱。
 ---
 
 

@@ -2,6 +2,8 @@
 layout: post
 title: Cosmos 代币和生态的没落
 date: 2026-09-18 19:53:00
+categories: [研究综述]
+description: IBC 仍在连接不同的链，ATOM 持有人能从中得到什么？沿着 Cosmos Hub 的定位变化，梳理生态扩张与代币价值之间的落差。
 ---
 
 

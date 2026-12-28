@@ -2,6 +2,8 @@
 layout: post
 title: 特朗普才是 Polymarket 真正的幕后老板
 date: 2026-09-04 11:24:00
+categories: [趣味创作]
+description: 谁最能从赔率改变公众预期的过程中受益？把政治传播与预测市场编成一场幕后推理，文中的身份设定属于虚构。
 ---
 
 

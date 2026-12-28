@@ -2,6 +2,8 @@
 layout: post
 title: 中本聪为什么要创建 Polymarket
 date: 2026-09-05 22:46:00
+categories: [趣味创作]
+description: 假如比特币、以太坊和预测市场都是同一盘棋，每一层分别解决什么问题？沿用虚构的中本聪身份，续写一部加密货币野史。
 ---
 
 

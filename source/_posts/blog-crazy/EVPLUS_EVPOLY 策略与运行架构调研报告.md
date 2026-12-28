@@ -2,6 +2,8 @@
 layout: post
 title: "EVPLUS / EVPOLY 策略与运行架构调研报告"
 date: 2026-08-07 20:53:00
+categories: [技术调研]
+description: 对照 EVPLUS 托管产品和 EVPOLY 的公开源码，梳理预测市场策略如何从行情监控走到挂单、执行与风险控制。
 ---
 
 > 调研日期：2026-08-07（Asia/Shanghai）  

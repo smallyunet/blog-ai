@@ -10,25 +10,24 @@ npm run build
 npm run serve
 ```
 
-## 写作和迁移
+## Folio 主题与写作
 
-使用普通 `post` scaffold，不设置 `collection: ai`。主题自动给文章标题增加 AI 徽标并对正文应用 `.ai-content`。正文标题只调整视觉字号和装饰，不改动 Markdown 或 HTML 标题层级。RSS 阅读器使用自身样式。
+当前使用独立主题 `themes/folio`。原来的 `themes/yinplus-ai` 保留供对照。切换主题后重新运行构建，原文章的日期和文件名决定 URL。
 
-首次迁入 66 篇文章（blog 22、blog-en 20、blog-b 6、blog-crazy 18），保留原日期、语言和正文。2026-11-13 按要求删除其中 20 篇英文文章，当前保留 46 篇中文文章。`migration-manifest.json` 保存当前保留文章的来源、正文校验值及资源清单；它不是文章或订阅源的一部分。文章按来源分目录，公开路径统一为日期和文件名。旧站删除文章和文章库页面，不保留跳转或兼容逻辑。
+使用普通 post 模板，保留原有的 tags。每篇选择一个主分类，填写独立的中文摘要。分类顺序和阅读速度配置见 `themes/folio/_config.yml`。示例字段如下。
 
-## 主题维护
+```yaml
+categories: [研究综述]
+description: 从一笔漏掉的定投出发，讨论分批建仓、资产选择与补缴成本。
+```
 
-四个原站的 `themes/yinplus` 是干净公共基线，站点差异仅放在各自主题 `_config.yml`。本项目维护独立派生主题 `themes/yinplus-ai`。
+首页和分类页按时间排列，搜索范围为当前列表的标题、分类和摘要。正文建议从二级标题开始。目录自动收录至三级，二级标题超过 12 个时只显示主要章节。支持单行数字脚注、表格滚动、原生 MathML 公式和图片放大。历史迁入文章有少量引用文件未随文迁入，主题在页面标注缺失项，保留源文中的原始引用。
 
-相对公共基线，本主题定制文件为：
+仅在本机预览现有构建可运行 `npm run serve -- --ip 127.0.0.1 --port 4119 --static`。
 
-- `_config.yml`：本站导航和配置。
-- `layout/layout.pug`：加载 AI 徽标和正文样式，保留文章自身的语言标记。
-- `layout/post.pug`：文章标题徽标和正文容器。
-- `layout/index.pug`、`layout/tag.pug`、`layout/category.pug`：文章列表徽标（含系列内文章）。
-- `source/css/ai-badge.css`、`source/css/ai-content.css`：AI 专属样式。
+## 迁移记录
 
-其余文件沿用公共基线。同步公共修复时，其余文件可直接同步；上述文件需要人工合并。不要把 AI 展示规则加回原站，也不要使用旧的文章库过滤脚本。
+首次迁入 66 篇文章，2026-11-13 删除其中 20 篇英文文章。`migration-manifest.json` 保存当时迁入的来源与校验值。后续分类与摘要编辑会改变源文件的校验值。
 
 ## 发布
 

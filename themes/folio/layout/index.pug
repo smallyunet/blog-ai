@@ -1,0 +1,36 @@
+- const current = page.category || ''
+- const posts = page.posts.toArray().filter(p => !p.hidden)
+- const sections = site.categories.toArray().filter(c => c.length && c.name !== 'uncategorized').sort((a,b) => theme.sections.indexOf(a.name)-theme.sections.indexOf(b.name))
+section.library
+  .cover
+    .intro
+      h1= current || (page.tag ? '#' + page.tag : '研究与随笔')
+      p= 'smallyu 的 AI 文章集，收录 ' + posts.length + ' 篇文章。'
+    include mountains.pug
+  .tools
+    nav.sections(aria-label="文章分类")
+      a(href="/" aria-current=!current && !page.tag ? 'page' : undefined) 全部
+      each cat in sections
+        a(href=url_for(cat.path) aria-current=current===cat.name ? 'page' : undefined)= cat.name
+    label.search
+      svg(viewBox="0 0 24 24" aria-hidden="true")
+        circle(cx="10.5" cy="10.5" r="7")
+        path(d="m16 16 5 5")
+      input#query(type="search" placeholder="搜索标题或摘要" aria-label="搜索当前列表的标题或摘要")
+  #matches(role="status" hidden)
+  each post in posts
+    - const category = post.categories.first()
+    article.entry
+      .stamp
+        time(datetime=date(post.date,'YYYY-MM-DD'))= date(post.date,'YYYY.MM.DD')
+        span= Math.ceil(wordcount(post.content)/theme.words_per_minute) + ' 分钟阅读'
+      .copy
+        if category
+          span.section= category.name
+        h2
+          a(href=url_for(post.path))= post.title
+        p= post.description
+      svg.go(viewBox="0 0 24 24" aria-hidden="true")
+        path(d="M4 12h16m-7-7 7 7-7 7")
+  p#empty(hidden) 没找到相关文章。
+    button#reset 清除搜索

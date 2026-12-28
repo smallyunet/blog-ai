@@ -1,0 +1,8 @@
+svg.range(viewBox="0 0 500 174" aria-hidden="true")
+  circle(cx="357" cy="45" r="25" fill="#d7784e")
+  g(fill="none" stroke="currentColor" stroke-width="0.9")
+    each n in Array.from({length: 29}, (_,i) => i)
+      - const k = n/28
+      path(opacity=0.42+k*0.42 d='M 0 '+(139+n*.5)+' C 70 '+(139+n*.5)+' 100 '+(86+n*2.4)+' 151 '+(87+n*2.3)+' S 200 '+(106+n*1.55)+' 262 '+(63+n*3.1)+' S 314 '+(32+n*4.2)+' 367 '+(77+n*2.6)+' S 449 '+(139+n*.28)+' 500 '+(137+n*.44))
+    each n in Array.from({length: 19}, (_,i) => i)
+      path(d='M 60 '+(157+n*.35)+' C 135 '+(157-n*.1)+' 167 '+(100+n*2.8)+' 235 '+(114+n*2.25)+' S 307 '+(130+n*1.2)+' 362 '+(103+n*2.5)+' S 422 '+(75+n*4)+' 500 '+(118+n*1.8))

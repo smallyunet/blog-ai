@@ -2,6 +2,8 @@
 layout: post
 title: Pons V2 毕业池：全部配对资产的 30 天回测
 date: 2026-09-21 21:53:00
+categories: [数据分析]
+description: 将 Robinhood Chain 上 8,582 个毕业事件按 66 种配对资产分组，比较交易重放结果，并解释小样本组的胜率为何容易波动。
 ---
 
 

@@ -1,6 +1,7 @@
-<!-- Stable asset version (for cache busting without full-site churn)--><!DOCTYPE html><html lang="zh-cn"><head><title>Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><!-- Mobile viewport: include viewport-fit=cover to allow CSS safe-area usage on full-screen devices--><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><!-- iOS Safari / PWA status bar style (use default so text stays legible on light background)--><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><!-- SEO basics--><meta name="description" content="AI 生成的中文文章，保留 AI 标识。"><!-- Open Graph & Twitter--><link rel="canonical" href="https://ai.smallyu.net/2026/09/25/Arc：生于以太坊，却抛弃了以太坊最脏的东西/"><meta property="og:title" content="Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）"><meta property="og:type" content="article"><meta property="og:url" content="https://ai.smallyu.net/2026/09/25/Arc：生于以太坊，却抛弃了以太坊最脏的东西/"><meta property="og:site_name" content="smallyu的AI文章"><meta name="twitter:card" content="summary_large_image"><!-- Browser UI color--><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><!-- stylesheets--><!-- Use a stable, configurable asset version to prevent full-site churn on every build.--><!-- Set `asset_version` in theme _config.yml when you actually change CSS/JS.--><link rel="stylesheet" href="/css/xcode.min.css?v=v1.2"><link rel="stylesheet" href="/css/post.css?v=v1.2"><!-- unified typography overrides for both home and post pages--><link rel="stylesheet" href="/css/typography.css?v=v1.2"><link rel="stylesheet" href="/css/header.css?v=20261117-2"><link rel="stylesheet" href="/css/ai-badge.css?v=1"><link rel="stylesheet" href="/css/ai-content.css?v=5"><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="smallyu的AI文章" type="application/atom+xml">
-<link rel="alternate" href="/rss.xml" title="smallyu的AI文章" type="application/rss+xml">
-</head><body class="article-page"><nav class="site-header" role="navigation" aria-label="主导航"><a class="site-header-brand" href="/">smallyu的AI文章</a><ul class="site-header-menu"><li><a class="is-active" href="/" target="_self">AI 文章</a></li></ul></nav><div><div class="inner"><h1>Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）<span class="ai-badge" aria-label="AI article">AI</span></h1><div class="time">2026-09-25</div><div class="title-margin"></div><div class="ai-content"><p>前面两篇文章，我分别讨论了 Ethereum 两个问题。</p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）</title><meta name="description" content="从 Gas、账户到跨链体验，对照 Arc 与以太坊的设计，看看一条兼容 EVM 的新链能卸下多少历史包袱。"><meta property="og:title" content="Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）"><meta property="og:description" content="从 Gas、账户到跨链体验，对照 Arc 与以太坊的设计，看看一条兼容 EVM 的新链能卸下多少历史包袱。"><meta property="og:site_name" content="smallyu的AI文章"><meta property="og:url" content="https://ai.smallyu.net/2026/09/25/Arc：生于以太坊，却抛弃了以太坊最脏的东西/"><meta property="og:type" content="article"><link rel="canonical" href="https://ai.smallyu.net/2026/09/25/Arc：生于以太坊，却抛弃了以太坊最脏的东西/"><link rel="icon" href="/folio.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS"><link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Atom"><script>try {
+  const saved = localStorage.getItem('folio-theme')
+  if (saved) document.documentElement.dataset.theme = saved
+} catch {}</script><link rel="stylesheet" href="/folio.css"><script defer src="/folio.js"></script><meta name="generator" content="Hexo 6.3.0"></head><body id="top"><a class="skip" href="#content">跳至内容</a><div id="progress"></div><header class="mast"><div class="wrap bar"><a class="brand" href="/" aria-label="smallyu AI 首页"><img src="/folio.svg" width="34" height="34" alt="">smallyu<span>AI</span></a><nav aria-label="主导航"><a href="/">文章</a><a href="/about/">关于</a><a class="icon" href="/rss.xml" title="订阅 RSS" aria-label="订阅 RSS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"></path></svg></a><button class="icon" id="mode" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></button></nav></div></header><main class="wrap" id="content"><article class="paper"><header class="lead"><div class="byline"><a href="/categories/%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94/">技术调研</a><time datetime="2026-09-25">2026.09.25</time><span>18 分钟阅读</span><span>AI 生成</span></div><h1>Arc：生于以太坊，却抛弃了以太坊最脏的东西（ETH）</h1><p>从 Gas、账户到跨链体验，对照 Arc 与以太坊的设计，看看一条兼容 EVM 的新链能卸下多少历史包袱。</p></header><div class="reading"><aside><details id="outline" open="open"><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81Arc-%E6%9C%80%E5%B9%B2%E5%87%80%E7%9A%84%E4%B8%80%E5%88%80%EF%BC%9A%E8%BF%99%E6%9D%A1%E9%93%BE%E6%A0%B9%E6%9C%AC%E6%B2%A1%E6%9C%89%E5%BF%85%E8%A6%81%E5%88%9B%E9%80%A0%E4%B8%80%E4%B8%AA%E2%80%9CARC-Coin%E2%80%9D"><span class="toc-text">一、Arc 最干净的一刀：这条链根本没有必要创造一个“ARC Coin”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%9C%A8-Ethereum-%E4%B8%8A%EF%BC%8C%E2%80%9C%E4%BD%BF%E7%94%A8-Ethereum%E2%80%9D%E5%92%8C%E2%80%9C%E6%8C%81%E6%9C%89-ETH%E2%80%9D%E4%BB%8E%E6%9D%A5%E6%B2%A1%E6%9C%89%E7%9C%9F%E6%AD%A3%E5%88%86%E5%BC%80"><span class="toc-text">二、在 Ethereum 上，“使用 Ethereum”和“持有 ETH”从来没有真正分开</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E8%BF%99%E5%B0%B1%E6%98%AF%E2%80%9C%E5%B9%B2%E5%87%80%E6%9E%B6%E6%9E%84%E2%80%9D%E5%92%8C%E2%80%9C%E6%89%93%E8%A1%A5%E4%B8%81%E6%9E%B6%E6%9E%84%E2%80%9D%E7%9A%84%E5%B7%AE%E5%88%AB"><span class="toc-text">三、这就是“干净架构”和“打补丁架构”的差别</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81Arc-%E6%9C%80%E8%81%AA%E6%98%8E%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%9A%E5%AE%83%E7%94%A8%E4%BA%86-EVM%EF%BC%8C%E5%8D%B4%E6%B2%A1%E6%9C%89%E6%8A%8A%E8%87%AA%E5%B7%B1%E5%8F%98%E6%88%90-Ethereum"><span class="toc-text">四、Arc 最聪明的地方：它用了 EVM，却没有把自己变成 Ethereum</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E8%BF%99%E5%8F%AF%E8%83%BD%E6%89%8D%E6%98%AF-EVM-%E6%9C%80%E7%BB%88%E6%9C%80%E5%A4%A7%E7%9A%84%E8%83%9C%E5%88%A9%EF%BC%9AEthereum-%E5%8F%AF%E4%BB%A5%E8%BE%93%EF%BC%8CEVM-%E4%BB%8D%E7%84%B6%E5%8F%AF%E4%BB%A5%E8%B5%A2"><span class="toc-text">五、这可能才是 EVM 最终最大的胜利：Ethereum 可以输，EVM 仍然可以赢</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81Arc-%E5%8F%AF%E4%BB%A5%E5%A4%A7%E9%87%8F%E4%BD%BF%E7%94%A8-Ethereum-%E7%9A%84%E9%81%97%E4%BA%A7%EF%BC%8C%E5%90%8C%E6%97%B6%E8%AE%A9-ETH-%E6%8D%95%E8%8E%B7%E4%B8%8D%E5%88%B0%E8%BF%99%E4%BA%9B%E4%BB%B7%E5%80%BC"><span class="toc-text">六、Arc 可以大量使用 Ethereum 的遗产，同时让 ETH 捕获不到这些价值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81Arc-%E7%9A%84%E4%BB%B7%E5%80%BC%E5%B0%BA%E5%BA%A6%E7%94%9A%E8%87%B3%E4%B8%8D%E6%98%AF%E2%80%9CCrypto%E2%80%9D%EF%BC%8C%E8%80%8C%E6%98%AF%E7%BE%8E%E5%85%83"><span class="toc-text">七、Arc 的价值尺度甚至不是“Crypto”，而是美元</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%88%91%E7%94%9A%E8%87%B3%E8%AE%A4%E4%B8%BA%EF%BC%8C%E2%80%9C%E6%B2%A1%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E6%8A%95%E6%9C%BA-Token%E2%80%9D%E6%98%AF-Arc-%E6%9C%80%E5%BC%BA%E5%A4%A7%E7%9A%84%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E4%B9%8B%E4%B8%80"><span class="toc-text">八、我甚至认为，“没有自己的投机 Token”是 Arc 最强大的产品设计之一</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81Ethereum-%E6%9C%80%E5%A4%A7%E7%9A%84%E9%97%AE%E9%A2%98%E4%B9%8B%E4%B8%80%EF%BC%8C%E5%B0%B1%E6%98%AF%E6%8A%8A%E2%80%9C%E7%BD%91%E7%BB%9C%E4%BD%BF%E7%94%A8%E4%BB%B7%E5%80%BC%E2%80%9D%E5%92%8C%E2%80%9CToken-%E6%8A%95%E8%B5%84%E4%BB%B7%E5%80%BC%E2%80%9D%E6%B0%B8%E8%BF%9C%E6%90%85%E5%9C%A8%E4%B8%80%E8%B5%B7"><span class="toc-text">九、Ethereum 最大的问题之一，就是把“网络使用价值”和“Token 投资价值”永远搅在一起</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81Arc-%E4%BB%8E%E6%9D%A5%E6%B2%A1%E6%9C%89%E5%BF%85%E8%A6%81%E5%81%87%E8%A3%85%E8%87%AA%E5%B7%B1%E6%98%AF%E4%B8%80%E4%B8%AA%E6%97%A0%E6%94%BF%E5%BA%9C%E4%B8%BB%E4%B9%89%E5%AE%9E%E9%AA%8C"><span class="toc-text">十、Arc 从来没有必要假装自己是一个无政府主义实验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81%E4%B8%AD%E5%BF%83%E5%8C%96%E4%BB%8E%E6%9D%A5%E4%B8%8D%E5%A4%A9%E7%84%B6%E6%84%8F%E5%91%B3%E7%9D%80%E4%B8%8D%E5%A5%BD"><span class="toc-text">十一、中心化从来不天然意味着不好</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81%E2%80%9C%E8%83%BD%E5%81%9A%E5%86%B3%E5%AE%9A%E2%80%9D%E5%85%B6%E5%AE%9E%E6%98%AF%E4%B8%80%E7%A7%8D%E8%A2%AB-Crypto-%E4%B8%A5%E9%87%8D%E4%BD%8E%E4%BC%B0%E7%9A%84%E5%B7%A5%E7%A8%8B%E8%83%BD%E5%8A%9B"><span class="toc-text">十二、“能做决定”其实是一种被 Crypto 严重低估的工程能力</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%89%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E8%AF%B4-Arc-%E6%98%AF%E2%80%9C%E4%BB%8E-Ethereum-%E7%9A%84%E5%B0%B8%E4%BD%93%E9%87%8C%E6%8B%BF%E8%B5%B0-EVM%E2%80%9D"><span class="toc-text">十三、为什么我说 Arc 是“从 Ethereum 的尸体里拿走 EVM”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%9B%9B%E3%80%81%E8%BF%99%E4%B9%9F%E6%98%AF-Arc-%E6%AF%94-Base-%E6%9B%B4%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-text">十四、这也是 Arc 比 Base 更有意思的地方</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%94%E3%80%81Arc-%E7%9C%9F%E6%AD%A3%E7%9A%84%E6%8A%A4%E5%9F%8E%E6%B2%B3%E7%94%9A%E8%87%B3%E4%B8%8D%E6%98%AF%E5%8C%BA%E5%9D%97%E9%93%BE%EF%BC%8C%E8%80%8C%E6%98%AF-Circle-%E5%B7%B2%E7%BB%8F%E6%8B%A5%E6%9C%89%E7%9A%84%E9%92%B1"><span class="toc-text">十五、Arc 真正的护城河甚至不是区块链，而是 Circle 已经拥有的钱</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%85%AD%E3%80%81%E4%BB%A5%E5%89%8D-Circle-%E6%98%AF%E5%88%AB%E4%BA%BA%E5%8C%BA%E5%9D%97%E9%93%BE%E4%B8%8A%E7%9A%84%E7%A7%9F%E6%88%B7%EF%BC%8C%E7%8E%B0%E5%9C%A8%E5%AE%83%E8%87%AA%E5%B7%B1%E6%88%90%E4%B8%BA%E6%88%BF%E4%B8%9C"><span class="toc-text">十六、以前 Circle 是别人区块链上的租户，现在它自己成为房东</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%83%E3%80%81%E7%94%9A%E8%87%B3%E8%B7%A8%E9%93%BE%EF%BC%8C%E5%AF%B9-Arc-%E6%9D%A5%E8%AF%B4%E9%83%BD%E6%98%AF%E4%B8%80%E4%B8%AA%E5%AE%8C%E5%85%A8%E4%B8%8D%E5%90%8C%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">十七、甚至跨链，对 Arc 来说都是一个完全不同的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%85%AB%E3%80%81Arc-%E7%9A%84%E7%BB%88%E5%B1%80%E5%8F%AF%E8%83%BD%E6%A0%B9%E6%9C%AC%E4%B8%8D%E6%98%AF-DeFi-Chain%EF%BC%8C%E8%80%8C%E6%98%AF%E7%BE%8E%E5%85%83%E7%9A%84%E4%BA%92%E8%81%94%E7%BD%91%E6%89%A7%E8%A1%8C%E5%B1%82"><span class="toc-text">十八、Arc 的终局可能根本不是 DeFi Chain，而是美元的互联网执行层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B9%9D%E3%80%81Arc-%E7%9A%84%E2%80%9C%E4%B8%AD%E5%BF%83%E5%8C%96%E2%80%9D%E7%94%9A%E8%87%B3%E5%8F%AF%E8%83%BD%E6%98%AF%E5%AE%83%E7%AB%9E%E4%BA%89-Ethereum-%E6%9C%80%E5%A4%A7%E7%9A%84%E6%AD%A6%E5%99%A8"><span class="toc-text">十九、Arc 的“中心化”甚至可能是它竞争 Ethereum 最大的武器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%8D%81%E3%80%81%E5%BD%93%E7%84%B6%EF%BC%8CArc-%E7%9A%84%E2%80%9C%E5%B9%B2%E5%87%80%E2%80%9D%E4%B8%8D%E6%98%AF%E5%85%8D%E8%B4%B9%E7%9A%84"><span class="toc-text">二十、当然，Arc 的“干净”不是免费的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%8D%81%E4%B8%80%E3%80%81Arc-%E6%9C%80%E5%8F%AF%E6%80%95%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%8C%E6%98%AF%E5%AE%83%E4%B8%8D%E9%9C%80%E8%A6%81%E8%AF%81%E6%98%8E-ETH-%E6%B2%A1%E6%9C%89%E4%BB%B7%E5%80%BC"><span class="toc-text">二十一、Arc 最可怕的地方，是它不需要证明 ETH 没有价值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E5%8D%81%E4%BA%8C%E3%80%81%E8%BF%99%E5%8F%AF%E8%83%BD%E6%89%8D%E6%98%AF-Ethereum-%E6%9C%80%E7%BB%88%E7%9C%9F%E6%AD%A3%E9%9D%A2%E5%AF%B9%E7%9A%84%E7%AB%9E%E4%BA%89"><span class="toc-text">二十二、这可能才是 Ethereum 最终真正面对的竞争</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD%EF%BC%9AEthereum-%E5%8F%91%E6%98%8E%E4%BA%86%E4%B8%96%E7%95%8C%EF%BC%8CArc-%E5%8F%AA%E6%8B%BF%E8%B5%B0%E5%85%B6%E4%B8%AD%E6%9C%89%E7%94%A8%E7%9A%84%E9%83%A8%E5%88%86"><span class="toc-text">结语：Ethereum 发明了世界，Arc 只拿走其中有用的部分</span></a></li></ol></nav></details></aside><div class="prose"><p>前面两篇文章，我分别讨论了 Ethereum 两个问题。</p>
 <p>一个是：</p>
 <p><strong>Ethereum 的技术架构到底有多脏。</strong></p>
 <p>另一个是：</p>
@@ -55,7 +56,7 @@
 <p>这才是 Arc 真正有意思的地方。</p>
 <p><strong>它生于 Ethereum 的技术世界，却不需要活在 Ethereum 的经济世界里。</strong></p>
 <hr>
-<h1 id="一、Arc-最干净的一刀：这条链根本没有必要创造一个“ARC-Coin”"><a href="#一、Arc-最干净的一刀：这条链根本没有必要创造一个“ARC-Coin”" class="headerlink" title="一、Arc 最干净的一刀：这条链根本没有必要创造一个“ARC Coin”"></a>一、Arc 最干净的一刀：这条链根本没有必要创造一个“ARC Coin”</h1><p>几乎所有公链都有一个非常根深蒂固的逻辑：</p>
+<h2 id="一、Arc-最干净的一刀：这条链根本没有必要创造一个“ARC-Coin”"><a href="#一、Arc-最干净的一刀：这条链根本没有必要创造一个“ARC-Coin”" class="headerlink" title="一、Arc 最干净的一刀：这条链根本没有必要创造一个“ARC Coin”"></a>一、Arc 最干净的一刀：这条链根本没有必要创造一个“ARC Coin”</h2><p>几乎所有公链都有一个非常根深蒂固的逻辑：</p>
 <p>我要造一条链。</p>
 <p>所以我要发一个币。</p>
 <p>Ethereum 有 ETH。</p>
@@ -107,7 +108,7 @@
 </code></pre>
 <p>这是一个非常重要的思想变化。</p>
 <hr>
-<h1 id="二、在-Ethereum-上，“使用-Ethereum”和“持有-ETH”从来没有真正分开"><a href="#二、在-Ethereum-上，“使用-Ethereum”和“持有-ETH”从来没有真正分开" class="headerlink" title="二、在 Ethereum 上，“使用 Ethereum”和“持有 ETH”从来没有真正分开"></a>二、在 Ethereum 上，“使用 Ethereum”和“持有 ETH”从来没有真正分开</h1><p>这也是我一直认为 Ethereum 极其不干净的地方。</p>
+<h2 id="二、在-Ethereum-上，“使用-Ethereum”和“持有-ETH”从来没有真正分开"><a href="#二、在-Ethereum-上，“使用-Ethereum”和“持有-ETH”从来没有真正分开" class="headerlink" title="二、在 Ethereum 上，“使用 Ethereum”和“持有 ETH”从来没有真正分开"></a>二、在 Ethereum 上，“使用 Ethereum”和“持有 ETH”从来没有真正分开</h2><p>这也是我一直认为 Ethereum 极其不干净的地方。</p>
 <p>假设一个企业说：</p>
 <blockquote>
 <p>我只想结算美元。</p>
@@ -158,7 +159,7 @@
 <p><strong>Gas 本来就是美元。</strong></p>
 <p>一刀切掉整个问题。</p>
 <hr>
-<h1 id="三、这就是“干净架构”和“打补丁架构”的差别"><a href="#三、这就是“干净架构”和“打补丁架构”的差别" class="headerlink" title="三、这就是“干净架构”和“打补丁架构”的差别"></a>三、这就是“干净架构”和“打补丁架构”的差别</h1><p>Ethereum 怎么解决用户不想持有 ETH 付 Gas？</p>
+<h2 id="三、这就是“干净架构”和“打补丁架构”的差别"><a href="#三、这就是“干净架构”和“打补丁架构”的差别" class="headerlink" title="三、这就是“干净架构”和“打补丁架构”的差别"></a>三、这就是“干净架构”和“打补丁架构”的差别</h2><p>Ethereum 怎么解决用户不想持有 ETH 付 Gas？</p>
 <p>答案越来越复杂。</p>
 <p>ERC-4337。</p>
 <p>Paymaster。</p>
@@ -196,7 +197,7 @@ Gas
 <p>高级技术最令人佩服的时候，不是多造五层抽象。</p>
 <p>而是发现其中四层根本没必要存在。</p>
 <hr>
-<h1 id="四、Arc-最聪明的地方：它用了-EVM，却没有把自己变成-Ethereum"><a href="#四、Arc-最聪明的地方：它用了-EVM，却没有把自己变成-Ethereum" class="headerlink" title="四、Arc 最聪明的地方：它用了 EVM，却没有把自己变成 Ethereum"></a>四、Arc 最聪明的地方：它用了 EVM，却没有把自己变成 Ethereum</h1><p>这里必须区分两个经常被 Crypto 圈混为一谈的概念：</p>
+<h2 id="四、Arc-最聪明的地方：它用了-EVM，却没有把自己变成-Ethereum"><a href="#四、Arc-最聪明的地方：它用了-EVM，却没有把自己变成-Ethereum" class="headerlink" title="四、Arc 最聪明的地方：它用了 EVM，却没有把自己变成 Ethereum"></a>四、Arc 最聪明的地方：它用了 EVM，却没有把自己变成 Ethereum</h2><p>这里必须区分两个经常被 Crypto 圈混为一谈的概念：</p>
 <pre><code class="text">EVM
 </code></pre>
 <p>和：</p>
@@ -236,7 +237,7 @@ Gas
 </blockquote>
 <p>这件事情非常关键。</p>
 <hr>
-<h1 id="五、这可能才是-EVM-最终最大的胜利：Ethereum-可以输，EVM-仍然可以赢"><a href="#五、这可能才是-EVM-最终最大的胜利：Ethereum-可以输，EVM-仍然可以赢" class="headerlink" title="五、这可能才是 EVM 最终最大的胜利：Ethereum 可以输，EVM 仍然可以赢"></a>五、这可能才是 EVM 最终最大的胜利：Ethereum 可以输，EVM 仍然可以赢</h1><p>很多人天然认为：</p>
+<h2 id="五、这可能才是-EVM-最终最大的胜利：Ethereum-可以输，EVM-仍然可以赢"><a href="#五、这可能才是-EVM-最终最大的胜利：Ethereum-可以输，EVM-仍然可以赢" class="headerlink" title="五、这可能才是 EVM 最终最大的胜利：Ethereum 可以输，EVM 仍然可以赢"></a>五、这可能才是 EVM 最终最大的胜利：Ethereum 可以输，EVM 仍然可以赢</h2><p>很多人天然认为：</p>
 <p>EVM 生态壮大，</p>
 <p>就意味着 Ethereum 价值增加。</p>
 <p>我越来越不认为这两件事情一定绑定。</p>
@@ -278,7 +279,7 @@ Arc
 <p>完全是两件事情。</p>
 <p>Arc 是这个逻辑最漂亮的案例之一。</p>
 <hr>
-<h1 id="六、Arc-可以大量使用-Ethereum-的遗产，同时让-ETH-捕获不到这些价值"><a href="#六、Arc-可以大量使用-Ethereum-的遗产，同时让-ETH-捕获不到这些价值" class="headerlink" title="六、Arc 可以大量使用 Ethereum 的遗产，同时让 ETH 捕获不到这些价值"></a>六、Arc 可以大量使用 Ethereum 的遗产，同时让 ETH 捕获不到这些价值</h1><p>假设未来 Arc 上出现：</p>
+<h2 id="六、Arc-可以大量使用-Ethereum-的遗产，同时让-ETH-捕获不到这些价值"><a href="#六、Arc-可以大量使用-Ethereum-的遗产，同时让-ETH-捕获不到这些价值" class="headerlink" title="六、Arc 可以大量使用 Ethereum 的遗产，同时让 ETH 捕获不到这些价值"></a>六、Arc 可以大量使用 Ethereum 的遗产，同时让 ETH 捕获不到这些价值</h2><p>假设未来 Arc 上出现：</p>
 <p>1000 亿美元稳定币结算。</p>
 <p>Tokenized Treasury。</p>
 <p>外汇。</p>
@@ -313,7 +314,7 @@ Arc
 <p>否则它就不是标准。</p>
 <p>它只是一个围墙花园。</p>
 <hr>
-<h1 id="七、Arc-的价值尺度甚至不是“Crypto”，而是美元"><a href="#七、Arc-的价值尺度甚至不是“Crypto”，而是美元" class="headerlink" title="七、Arc 的价值尺度甚至不是“Crypto”，而是美元"></a>七、Arc 的价值尺度甚至不是“Crypto”，而是美元</h1><p>这一点是 Arc 与传统公链最根本的差异之一。</p>
+<h2 id="七、Arc-的价值尺度甚至不是“Crypto”，而是美元"><a href="#七、Arc-的价值尺度甚至不是“Crypto”，而是美元" class="headerlink" title="七、Arc 的价值尺度甚至不是“Crypto”，而是美元"></a>七、Arc 的价值尺度甚至不是“Crypto”，而是美元</h2><p>这一点是 Arc 与传统公链最根本的差异之一。</p>
 <p>Ethereum 的经济尺度最终是：</p>
 <pre><code class="text">ETH
 </code></pre>
@@ -353,7 +354,7 @@ Arc
 <p><strong>Fiat-denominated。</strong></p>
 <p>区块链终于停止要求企业先进入一个平行货币体系。</p>
 <hr>
-<h1 id="八、我甚至认为，“没有自己的投机-Token”是-Arc-最强大的产品设计之一"><a href="#八、我甚至认为，“没有自己的投机-Token”是-Arc-最强大的产品设计之一" class="headerlink" title="八、我甚至认为，“没有自己的投机 Token”是 Arc 最强大的产品设计之一"></a>八、我甚至认为，“没有自己的投机 Token”是 Arc 最强大的产品设计之一</h1><p>Crypto 行业已经形成了一个非常奇怪的条件反射：</p>
+<h2 id="八、我甚至认为，“没有自己的投机-Token”是-Arc-最强大的产品设计之一"><a href="#八、我甚至认为，“没有自己的投机-Token”是-Arc-最强大的产品设计之一" class="headerlink" title="八、我甚至认为，“没有自己的投机 Token”是 Arc 最强大的产品设计之一"></a>八、我甚至认为，“没有自己的投机 Token”是 Arc 最强大的产品设计之一</h2><p>Crypto 行业已经形成了一个非常奇怪的条件反射：</p>
 <p>一条新链发布。</p>
 <p>大家第一句话：</p>
 <blockquote>
@@ -379,7 +380,7 @@ Arc
 <p>这两个问题终于分开了。</p>
 <p>这是极其干净的。</p>
 <hr>
-<h1 id="九、Ethereum-最大的问题之一，就是把“网络使用价值”和“Token-投资价值”永远搅在一起"><a href="#九、Ethereum-最大的问题之一，就是把“网络使用价值”和“Token-投资价值”永远搅在一起" class="headerlink" title="九、Ethereum 最大的问题之一，就是把“网络使用价值”和“Token 投资价值”永远搅在一起"></a>九、Ethereum 最大的问题之一，就是把“网络使用价值”和“Token 投资价值”永远搅在一起</h1><p>Ethereum 社区长期存在一种非常奇怪的讨论：</p>
+<h2 id="九、Ethereum-最大的问题之一，就是把“网络使用价值”和“Token-投资价值”永远搅在一起"><a href="#九、Ethereum-最大的问题之一，就是把“网络使用价值”和“Token-投资价值”永远搅在一起" class="headerlink" title="九、Ethereum 最大的问题之一，就是把“网络使用价值”和“Token 投资价值”永远搅在一起"></a>九、Ethereum 最大的问题之一，就是把“网络使用价值”和“Token 投资价值”永远搅在一起</h2><p>Ethereum 社区长期存在一种非常奇怪的讨论：</p>
 <p>网络使用增加，</p>
 <p>ETH 是否应该涨？</p>
 <p>Blob 收费增加，</p>
@@ -410,7 +411,7 @@ Arc
 <p>Finality 清楚。</p>
 <p>Arc 从第一天开始就更加接近这个思路。</p>
 <hr>
-<h1 id="十、Arc-从来没有必要假装自己是一个无政府主义实验"><a href="#十、Arc-从来没有必要假装自己是一个无政府主义实验" class="headerlink" title="十、Arc 从来没有必要假装自己是一个无政府主义实验"></a>十、Arc 从来没有必要假装自己是一个无政府主义实验</h1><p>这也是我认为 Arc 比许多传统 Crypto 项目诚实的地方。</p>
+<h2 id="十、Arc-从来没有必要假装自己是一个无政府主义实验"><a href="#十、Arc-从来没有必要假装自己是一个无政府主义实验" class="headerlink" title="十、Arc 从来没有必要假装自己是一个无政府主义实验"></a>十、Arc 从来没有必要假装自己是一个无政府主义实验</h2><p>这也是我认为 Arc 比许多传统 Crypto 项目诚实的地方。</p>
 <p>Ethereum 的历史叙事里非常重要的一部分是：</p>
 <p>Decentralization。</p>
 <p>Censorship Resistance。</p>
@@ -448,7 +449,7 @@ Arc
 <p>我的问题是：</p>
 <p><strong>So what?</strong></p>
 <hr>
-<h1 id="十一、中心化从来不天然意味着不好"><a href="#十一、中心化从来不天然意味着不好" class="headerlink" title="十一、中心化从来不天然意味着不好"></a>十一、中心化从来不天然意味着不好</h1><p>Coinbase 就是一个很好的例子。</p>
+<h2 id="十一、中心化从来不天然意味着不好"><a href="#十一、中心化从来不天然意味着不好" class="headerlink" title="十一、中心化从来不天然意味着不好"></a>十一、中心化从来不天然意味着不好</h2><p>Coinbase 就是一个很好的例子。</p>
 <p>Coinbase 是公司。</p>
 <p>有人管理。</p>
 <p>受监管。</p>
@@ -482,7 +483,7 @@ Regulation
 <p>而 Arc 恰恰拥有 Ethereum 没有的一个巨大优势：</p>
 <p><strong>它可以做决定。</strong></p>
 <hr>
-<h1 id="十二、“能做决定”其实是一种被-Crypto-严重低估的工程能力"><a href="#十二、“能做决定”其实是一种被-Crypto-严重低估的工程能力" class="headerlink" title="十二、“能做决定”其实是一种被 Crypto 严重低估的工程能力"></a>十二、“能做决定”其实是一种被 Crypto 严重低估的工程能力</h1><p>如果 Ethereum 今天说：</p>
+<h2 id="十二、“能做决定”其实是一种被-Crypto-严重低估的工程能力"><a href="#十二、“能做决定”其实是一种被-Crypto-严重低估的工程能力" class="headerlink" title="十二、“能做决定”其实是一种被 Crypto 严重低估的工程能力"></a>十二、“能做决定”其实是一种被 Crypto 严重低估的工程能力</h2><p>如果 Ethereum 今天说：</p>
 <blockquote>
 <p>我们把旧 EOA 全删了。</p>
 </blockquote>
@@ -522,7 +523,7 @@ Regulation
 <p><strong>它不会天然继承 Ethereum 那种“任何历史都不能删除”的诅咒。</strong></p>
 <p>一个协议越年轻，这种优势越大。</p>
 <hr>
-<h1 id="十三、为什么我说-Arc-是“从-Ethereum-的尸体里拿走-EVM”"><a href="#十三、为什么我说-Arc-是“从-Ethereum-的尸体里拿走-EVM”" class="headerlink" title="十三、为什么我说 Arc 是“从 Ethereum 的尸体里拿走 EVM”"></a>十三、为什么我说 Arc 是“从 Ethereum 的尸体里拿走 EVM”</h1><p>这句话可能很难听。</p>
+<h2 id="十三、为什么我说-Arc-是“从-Ethereum-的尸体里拿走-EVM”"><a href="#十三、为什么我说-Arc-是“从-Ethereum-的尸体里拿走-EVM”" class="headerlink" title="十三、为什么我说 Arc 是“从 Ethereum 的尸体里拿走 EVM”"></a>十三、为什么我说 Arc 是“从 Ethereum 的尸体里拿走 EVM”</h2><p>这句话可能很难听。</p>
 <p>但技术演化本来就经常如此。</p>
 <p>新系统最聪明的做法，并不是拒绝上一代的一切。</p>
 <p>而是：</p>
@@ -564,7 +565,7 @@ L1 fee history
 <p>留下有价值的组件。</p>
 <p>丢掉不需要的组件。</p>
 <hr>
-<h1 id="十四、这也是-Arc-比-Base-更有意思的地方"><a href="#十四、这也是-Arc-比-Base-更有意思的地方" class="headerlink" title="十四、这也是 Arc 比 Base 更有意思的地方"></a>十四、这也是 Arc 比 Base 更有意思的地方</h1><p>Base 很成功。</p>
+<h2 id="十四、这也是-Arc-比-Base-更有意思的地方"><a href="#十四、这也是-Arc-比-Base-更有意思的地方" class="headerlink" title="十四、这也是 Arc 比 Base 更有意思的地方"></a>十四、这也是 Arc 比 Base 更有意思的地方</h2><p>Base 很成功。</p>
 <p>而且非常好用。</p>
 <p>但 Base 从技术经济关系上仍然属于 Ethereum 世界。</p>
 <p>它是一条 Ethereum L2。</p>
@@ -585,7 +586,7 @@ L1 fee history
 <p><strong>EVM 生态扩张，不等于 Ethereum 本体扩张。</strong></p>
 <p>某种意义上，这是对 ETH Value Capture Thesis 更危险的一种路线。</p>
 <hr>
-<h1 id="十五、Arc-真正的护城河甚至不是区块链，而是-Circle-已经拥有的钱"><a href="#十五、Arc-真正的护城河甚至不是区块链，而是-Circle-已经拥有的钱" class="headerlink" title="十五、Arc 真正的护城河甚至不是区块链，而是 Circle 已经拥有的钱"></a>十五、Arc 真正的护城河甚至不是区块链，而是 Circle 已经拥有的钱</h1><p>这是另一个很多“新公链”无法复制的地方。</p>
+<h2 id="十五、Arc-真正的护城河甚至不是区块链，而是-Circle-已经拥有的钱"><a href="#十五、Arc-真正的护城河甚至不是区块链，而是-Circle-已经拥有的钱" class="headerlink" title="十五、Arc 真正的护城河甚至不是区块链，而是 Circle 已经拥有的钱"></a>十五、Arc 真正的护城河甚至不是区块链，而是 Circle 已经拥有的钱</h2><p>这是另一个很多“新公链”无法复制的地方。</p>
 <p>普通公链启动时面对一个鸡生蛋问题：</p>
 <p>没人用。</p>
 <p>所以没有流动性。</p>
@@ -612,7 +613,7 @@ L1 fee history
 <p><strong>给这些钱造一个自己的操作系统。</strong></p>
 <p>这是完全不同的起点。</p>
 <hr>
-<h1 id="十六、以前-Circle-是别人区块链上的租户，现在它自己成为房东"><a href="#十六、以前-Circle-是别人区块链上的租户，现在它自己成为房东" class="headerlink" title="十六、以前 Circle 是别人区块链上的租户，现在它自己成为房东"></a>十六、以前 Circle 是别人区块链上的租户，现在它自己成为房东</h1><p>这是理解 Arc 最简单的方法。</p>
+<h2 id="十六、以前-Circle-是别人区块链上的租户，现在它自己成为房东"><a href="#十六、以前-Circle-是别人区块链上的租户，现在它自己成为房东" class="headerlink" title="十六、以前 Circle 是别人区块链上的租户，现在它自己成为房东"></a>十六、以前 Circle 是别人区块链上的租户，现在它自己成为房东</h2><p>这是理解 Arc 最简单的方法。</p>
 <p>以前：</p>
 <p>USDC 跑在 Ethereum。</p>
 <p>Circle 给 Ethereum 带来巨大交易需求。</p>
@@ -649,7 +650,7 @@ FX
 <p>它不是多一条 TPS 更高的 EVM Chain。</p>
 <p><strong>它是 Circle 从“在别人操作系统上发行钱”，走向“自己拥有操作系统”。</strong></p>
 <hr>
-<h1 id="十七、甚至跨链，对-Arc-来说都是一个完全不同的问题"><a href="#十七、甚至跨链，对-Arc-来说都是一个完全不同的问题" class="headerlink" title="十七、甚至跨链，对 Arc 来说都是一个完全不同的问题"></a>十七、甚至跨链，对 Arc 来说都是一个完全不同的问题</h1><p>Ethereum L2 世界的跨链问题是：</p>
+<h2 id="十七、甚至跨链，对-Arc-来说都是一个完全不同的问题"><a href="#十七、甚至跨链，对-Arc-来说都是一个完全不同的问题" class="headerlink" title="十七、甚至跨链，对 Arc 来说都是一个完全不同的问题"></a>十七、甚至跨链，对 Arc 来说都是一个完全不同的问题</h2><p>Ethereum L2 世界的跨链问题是：</p>
 <p>资产碎了。</p>
 <p>怎么办？</p>
 <p>于是出现：</p>
@@ -684,7 +685,7 @@ Mint native USDC on chain B
 <p>解决。</p>
 <p>这是一个巨大的结构优势。</p>
 <hr>
-<h1 id="十八、Arc-的终局可能根本不是-DeFi-Chain，而是美元的互联网执行层"><a href="#十八、Arc-的终局可能根本不是-DeFi-Chain，而是美元的互联网执行层" class="headerlink" title="十八、Arc 的终局可能根本不是 DeFi Chain，而是美元的互联网执行层"></a>十八、Arc 的终局可能根本不是 DeFi Chain，而是美元的互联网执行层</h1><p>如果只是把 Arc 理解为：</p>
+<h2 id="十八、Arc-的终局可能根本不是-DeFi-Chain，而是美元的互联网执行层"><a href="#十八、Arc-的终局可能根本不是-DeFi-Chain，而是美元的互联网执行层" class="headerlink" title="十八、Arc 的终局可能根本不是 DeFi Chain，而是美元的互联网执行层"></a>十八、Arc 的终局可能根本不是 DeFi Chain，而是美元的互联网执行层</h2><p>如果只是把 Arc 理解为：</p>
 <p>“Circle 做了一条 EVM Chain。”</p>
 <p>我认为严重低估了它。</p>
 <p>Circle 自己的目标已经非常明显：</p>
@@ -725,7 +726,7 @@ Mint native USDC on chain B
 </code></pre>
 <p>而这恰恰是 Arc 从第一天就在针对的东西。</p>
 <hr>
-<h1 id="十九、Arc-的“中心化”甚至可能是它竞争-Ethereum-最大的武器"><a href="#十九、Arc-的“中心化”甚至可能是它竞争-Ethereum-最大的武器" class="headerlink" title="十九、Arc 的“中心化”甚至可能是它竞争 Ethereum 最大的武器"></a>十九、Arc 的“中心化”甚至可能是它竞争 Ethereum 最大的武器</h1><p>很多人会认为：</p>
+<h2 id="十九、Arc-的“中心化”甚至可能是它竞争-Ethereum-最大的武器"><a href="#十九、Arc-的“中心化”甚至可能是它竞争-Ethereum-最大的武器" class="headerlink" title="十九、Arc 的“中心化”甚至可能是它竞争 Ethereum 最大的武器"></a>十九、Arc 的“中心化”甚至可能是它竞争 Ethereum 最大的武器</h2><p>很多人会认为：</p>
 <p>Ethereum：</p>
 <pre><code class="text">decentralized
 </code></pre>
@@ -768,7 +769,7 @@ Mint native USDC on chain B
 <p><strong>Feature。</strong></p>
 <p>Circle 正在明确利用这种结构争取银行和机构场景，而不是试图假装 Arc 与 Ethereum 做的是完全相同的事情。</p>
 <hr>
-<h1 id="二十、当然，Arc-的“干净”不是免费的"><a href="#二十、当然，Arc-的“干净”不是免费的" class="headerlink" title="二十、当然，Arc 的“干净”不是免费的"></a>二十、当然，Arc 的“干净”不是免费的</h1><p>这里必须把另一面说清楚。</p>
+<h2 id="二十、当然，Arc-的“干净”不是免费的"><a href="#二十、当然，Arc-的“干净”不是免费的" class="headerlink" title="二十、当然，Arc 的“干净”不是免费的"></a>二十、当然，Arc 的“干净”不是免费的</h2><p>这里必须把另一面说清楚。</p>
 <p>否则就会把文章写成广告。</p>
 <p>Arc 没有 Ethereum 的历史债。</p>
 <p>但它拥有自己的集中风险。</p>
@@ -804,7 +805,7 @@ validator governance
 <p>但过去 Crypto 行业严重高估了第一种需求，</p>
 <p>同时严重低估了第二种需求。</p>
 <hr>
-<h1 id="二十一、Arc-最可怕的地方，是它不需要证明-ETH-没有价值"><a href="#二十一、Arc-最可怕的地方，是它不需要证明-ETH-没有价值" class="headerlink" title="二十一、Arc 最可怕的地方，是它不需要证明 ETH 没有价值"></a>二十一、Arc 最可怕的地方，是它不需要证明 ETH 没有价值</h1><p>我认为这才是 Ethereum 真正值得警惕的一点。</p>
+<h2 id="二十一、Arc-最可怕的地方，是它不需要证明-ETH-没有价值"><a href="#二十一、Arc-最可怕的地方，是它不需要证明-ETH-没有价值" class="headerlink" title="二十一、Arc 最可怕的地方，是它不需要证明 ETH 没有价值"></a>二十一、Arc 最可怕的地方，是它不需要证明 ETH 没有价值</h2><p>我认为这才是 Ethereum 真正值得警惕的一点。</p>
 <p>Arc 根本不需要：</p>
 <p>攻击 Ethereum。</p>
 <p>杀死 Ethereum。</p>
@@ -832,7 +833,7 @@ validator governance
 <p>与此同时：</p>
 <p><strong>Ethereum 自己却不一定站在价值流的中心。</strong></p>
 <hr>
-<h1 id="二十二、这可能才是-Ethereum-最终真正面对的竞争"><a href="#二十二、这可能才是-Ethereum-最终真正面对的竞争" class="headerlink" title="二十二、这可能才是 Ethereum 最终真正面对的竞争"></a>二十二、这可能才是 Ethereum 最终真正面对的竞争</h1><p>Ethereum 一直担心：</p>
+<h2 id="二十二、这可能才是-Ethereum-最终真正面对的竞争"><a href="#二十二、这可能才是-Ethereum-最终真正面对的竞争" class="headerlink" title="二十二、这可能才是 Ethereum 最终真正面对的竞争"></a>二十二、这可能才是 Ethereum 最终真正面对的竞争</h2><p>Ethereum 一直担心：</p>
 <p>Solana。</p>
 <p>更快的链。</p>
 <p>更便宜的链。</p>
@@ -860,7 +861,7 @@ validator governance
 <p>意识形态包袱也不要。</p>
 <p>这就是 Arc 最锋利的地方。</p>
 <hr>
-<h1 id="结语：Ethereum-发明了世界，Arc-只拿走其中有用的部分"><a href="#结语：Ethereum-发明了世界，Arc-只拿走其中有用的部分" class="headerlink" title="结语：Ethereum 发明了世界，Arc 只拿走其中有用的部分"></a>结语：Ethereum 发明了世界，Arc 只拿走其中有用的部分</h1><p>我并不认为 Arc 是什么技术革命。</p>
+<h2 id="结语：Ethereum-发明了世界，Arc-只拿走其中有用的部分"><a href="#结语：Ethereum-发明了世界，Arc-只拿走其中有用的部分" class="headerlink" title="结语：Ethereum 发明了世界，Arc 只拿走其中有用的部分"></a>结语：Ethereum 发明了世界，Arc 只拿走其中有用的部分</h2><p>我并不认为 Arc 是什么技术革命。</p>
 <p>某种意义上恰恰相反：</p>
 <p><strong>它可能是一场技术去魅。</strong></p>
 <p>它承认：</p>
@@ -923,4 +924,4 @@ validator governance
 <p>可能最终不是 ETH。</p>
 <p>而是：</p>
 <p><strong>EVM。</strong></p>
-</div></div></div></body><!-- Defer non-critical scripts for better performance--><script defer src="/js/jquery.min.js?v=v1.2"></script><script defer src="/js/highlight.min.js?v=v1.2"></script><script defer src="/js/main.js?v=v1.2"></script><script defer src="/js/lightbox.js?v=v1.2"></script><script defer src="/js/bootstrap.min.js?v=v1.2"></script></html>
+</div></div><div class="end"><a href="/">← 全部文章</a><a href="/categories/%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94/">更多技术调研 →</a></div></article><dialog id="viewer" aria-label="查看大图"><button aria-label="关闭大图">×</button><img alt=""/></dialog></main><footer class="wrap"><a href="https://smallyu.net/">smallyu.net ↗</a><span>AI 生成内容</span><a href="#top">返回顶部 ↑</a></footer></body></html>

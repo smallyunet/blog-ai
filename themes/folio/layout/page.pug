@@ -1,0 +1,8 @@
+article.prose.info
+  h1= page.title
+  if page.type==='tags'
+    each tag in site.tags.toArray()
+      p
+        a(href=url_for(tag.path))= tag.name
+  else
+    != page.content

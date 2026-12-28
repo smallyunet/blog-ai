@@ -1,6 +1,7 @@
-<!-- Stable asset version (for cache busting without full-site churn)--><!DOCTYPE html><html lang="zh-cn"><head><title>以太坊的技术架构到底有多脏？</title><meta http-equiv="content-type" content="text/html; charset=utf-8"><!-- Mobile viewport: include viewport-fit=cover to allow CSS safe-area usage on full-screen devices--><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><!-- iOS Safari / PWA status bar style (use default so text stays legible on light background)--><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><!-- SEO basics--><meta name="description" content="AI 生成的中文文章，保留 AI 标识。"><!-- Open Graph & Twitter--><link rel="canonical" href="https://ai.smallyu.net/2026/09/23/以太坊的技术架构到底有多脏？/"><meta property="og:title" content="以太坊的技术架构到底有多脏？"><meta property="og:type" content="article"><meta property="og:url" content="https://ai.smallyu.net/2026/09/23/以太坊的技术架构到底有多脏？/"><meta property="og:site_name" content="smallyu的AI文章"><meta name="twitter:card" content="summary_large_image"><!-- Browser UI color--><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1115"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="manifest" href="/site.webmanifest"><!-- stylesheets--><!-- Use a stable, configurable asset version to prevent full-site churn on every build.--><!-- Set `asset_version` in theme _config.yml when you actually change CSS/JS.--><link rel="stylesheet" href="/css/xcode.min.css?v=v1.2"><link rel="stylesheet" href="/css/post.css?v=v1.2"><!-- unified typography overrides for both home and post pages--><link rel="stylesheet" href="/css/typography.css?v=v1.2"><link rel="stylesheet" href="/css/header.css?v=20261117-2"><link rel="stylesheet" href="/css/ai-badge.css?v=1"><link rel="stylesheet" href="/css/ai-content.css?v=5"><meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="smallyu的AI文章" type="application/atom+xml">
-<link rel="alternate" href="/rss.xml" title="smallyu的AI文章" type="application/rss+xml">
-</head><body class="article-page"><nav class="site-header" role="navigation" aria-label="主导航"><a class="site-header-brand" href="/">smallyu的AI文章</a><ul class="site-header-menu"><li><a class="is-active" href="/" target="_self">AI 文章</a></li></ul></nav><div><div class="inner"><h1>以太坊的技术架构到底有多脏？<span class="ai-badge" aria-label="AI article">AI</span></h1><div class="time">2026-09-23</div><div class="title-margin"></div><div class="ai-content"><p>如果今天让一群工程师从零开始设计一条区块链，他们大概率不会设计出今天的 Ethereum。</p>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>以太坊的技术架构到底有多脏？</title><meta name="description" content="沿着 The DAO 事件和历次协议升级回看以太坊，梳理兼容旧状态的要求如何影响今天的客户端和应用开发。"><meta property="og:title" content="以太坊的技术架构到底有多脏？"><meta property="og:description" content="沿着 The DAO 事件和历次协议升级回看以太坊，梳理兼容旧状态的要求如何影响今天的客户端和应用开发。"><meta property="og:site_name" content="smallyu的AI文章"><meta property="og:url" content="https://ai.smallyu.net/2026/09/23/以太坊的技术架构到底有多脏？/"><meta property="og:type" content="article"><link rel="canonical" href="https://ai.smallyu.net/2026/09/23/以太坊的技术架构到底有多脏？/"><link rel="icon" href="/folio.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS"><link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Atom"><script>try {
+  const saved = localStorage.getItem('folio-theme')
+  if (saved) document.documentElement.dataset.theme = saved
+} catch {}</script><link rel="stylesheet" href="/folio.css"><script defer src="/folio.js"></script><meta name="generator" content="Hexo 6.3.0"></head><body id="top"><a class="skip" href="#content">跳至内容</a><div id="progress"></div><header class="mast"><div class="wrap bar"><a class="brand" href="/" aria-label="smallyu AI 首页"><img src="/folio.svg" width="34" height="34" alt="">smallyu<span>AI</span></a><nav aria-label="主导航"><a href="/">文章</a><a href="/about/">关于</a><a class="icon" href="/rss.xml" title="订阅 RSS" aria-label="订阅 RSS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="1" fill="currentColor"></circle><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"></path></svg></a><button class="icon" id="mode" aria-label="切换明暗主题" title="切换明暗主题"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"></path></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></button></nav></div></header><main class="wrap" id="content"><article class="paper"><header class="lead"><div class="byline"><a href="/categories/%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94/">技术调研</a><time datetime="2026-09-23">2026.09.23</time><span>15 分钟阅读</span><span>AI 生成</span></div><h1>以太坊的技术架构到底有多脏？</h1><p>沿着 The DAO 事件和历次协议升级回看以太坊，梳理兼容旧状态的要求如何影响今天的客户端和应用开发。</p></header><div class="reading"><aside><details id="outline" open="open"><summary>文章目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81The-DAO%EF%BC%9A%E4%B8%80%E6%AC%A1%E9%BB%91%E5%AE%A2%E6%94%BB%E5%87%BB%EF%BC%8C%E8%A2%AB%E6%B0%B8%E8%BF%9C%E5%86%99%E8%BF%9B%E4%BA%86%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%BA%90%E7%A0%81"><span class="toc-text">一、The DAO：一次黑客攻击，被永远写进了客户端源码</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%B8%80%E4%BB%BD%E5%AE%A2%E6%88%B7%E7%AB%AF%EF%BC%8C%E8%83%8C%E7%9D%80%E5%8D%81%E5%87%A0%E5%B9%B4%E6%89%80%E6%9C%89-Ethereum-%E6%B4%BB%E8%BF%87"><span class="toc-text">二、一份客户端，背着十几年所有 Ethereum 活过</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%9C%80%E5%B0%B4%E5%B0%AC%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%80%BA%E5%8A%A1%E4%B9%8B%E4%B8%80%EF%BC%9AEOA-%E5%AE%9E%E5%9C%A8%E5%A4%AA%E8%A0%A2"><span class="toc-text">三、最尴尬的设计债务之一：EOA 实在太蠢</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81ERC-4337%EF%BC%9A%E4%B8%BA%E4%BA%86%E4%B8%8D%E6%94%B9%E5%8D%8F%E8%AE%AE%EF%BC%8C%E5%8F%88%E5%9C%A8%E5%8D%8F%E8%AE%AE%E4%B8%8A%E9%9D%A2%E9%80%A0%E4%BA%86%E4%B8%80%E5%A5%97%E2%80%9C%E4%BC%AA%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E2%80%9D"><span class="toc-text">四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E7%84%B6%E5%90%8E-Ethereum-%E5%8F%88%E5%8F%91%E7%8E%B0%EF%BC%9A4337-%E7%BB%88%E7%A9%B6%E4%B8%8D%E6%98%AF%E5%8E%9F%E7%94%9F%E8%B4%A6%E6%88%B7%E6%8A%BD%E8%B1%A1"><span class="toc-text">五、然后 Ethereum 又发现：4337 终究不是原生账户抽象</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81EIP-7702%EF%BC%9A%E4%B8%80%E4%B8%AA-EOA%EF%BC%8C%E7%8E%B0%E5%9C%A8%E5%B1%85%E7%84%B6%E5%8F%AF%E4%BB%A5%E2%80%9C%E6%8C%87%E5%90%91%E4%BB%A3%E7%A0%81%E2%80%9D"><span class="toc-text">六、EIP-7702：一个 EOA，现在居然可以“指向代码”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%BF%98%E6%B2%A1%E7%BB%93%E6%9D%9F%EF%BC%9A%E7%8E%B0%E5%9C%A8%E5%8F%88%E6%9D%A5%E4%BA%86-EIP-8141"><span class="toc-text">七、还没结束：现在又来了 EIP-8141</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81Blob%EF%BC%9A%E4%B8%BA%E4%BA%86-Layer-2%EF%BC%8CLayer-1-%E7%94%9A%E8%87%B3%E4%B8%93%E9%97%A8%E9%95%BF%E5%87%BA%E4%BA%86%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E6%95%B0%E6%8D%AE%E5%99%A8%E5%AE%98"><span class="toc-text">八、Blob：为了 Layer 2，Layer 1 甚至专门长出了一个新的数据器官</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81Layer-2-%E8%B6%8A%E6%88%90%E5%8A%9F%EF%BC%8CEthereum-%E7%9A%84%E6%95%B4%E4%BD%93%E7%B3%BB%E7%BB%9F%E5%8F%8D%E8%80%8C%E8%B6%8A%E4%B8%8D%E5%83%8F%E2%80%9C%E4%B8%80%E6%9D%A1%E9%93%BE%E2%80%9D"><span class="toc-text">九、Layer 2 越成功，Ethereum 的整体系统反而越不像“一条链”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E3%80%81Difficulty-Bomb%EF%BC%9A%E4%B8%80%E4%B8%AA%E2%80%9C%E4%B8%B4%E6%97%B6%E6%9C%BA%E5%88%B6%E2%80%9D%EF%BC%8C%E5%BB%B6%E6%9C%9F%E4%BA%86%E4%B8%80%E6%AC%A1%E5%8F%88%E4%B8%80%E6%AC%A1"><span class="toc-text">十、Difficulty Bomb：一个“临时机制”，延期了一次又一次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%80%E3%80%81Gas-%E8%A7%84%E5%88%99%E6%9C%AC%E8%BA%AB%EF%BC%8C%E4%B9%9F%E6%98%AF%E4%B8%80%E9%83%A8%E8%80%83%E5%8F%A4%E5%AD%A6"><span class="toc-text">十一、Gas 规则本身，也是一部考古学</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%8C%E3%80%81SELFDESTRUCT%EF%BC%9A%E4%B8%80%E4%B8%AA-opcode-%E6%B4%BB%E7%9D%80%E6%B4%BB%E7%9D%80%EF%BC%8C%E8%AF%AD%E4%B9%89%E8%A2%AB%E6%94%B9%E4%BA%86"><span class="toc-text">十二、SELFDESTRUCT：一个 opcode 活着活着，语义被改了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%B8%89%E3%80%81Ethereum-%E4%BB%8A%E5%A4%A9%E5%B7%B2%E7%BB%8F%E4%B8%8D%E6%98%AF%E4%B8%80%E5%A5%97%E4%BC%98%E9%9B%85%E8%AE%BE%E8%AE%A1%EF%BC%8C%E8%80%8C%E6%98%AF%E4%B8%80%E5%BA%A7%E5%9F%8E%E5%B8%82"><span class="toc-text">十三、Ethereum 今天已经不是一套优雅设计，而是一座城市</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E5%9B%9B%E3%80%81Ethereum-%E7%9A%84%E7%9C%9F%E6%AD%A3%E9%97%AE%E9%A2%98%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%A4%8D%E6%9D%82%EF%BC%8C%E8%80%8C%E6%98%AF%E2%80%9C%E5%8E%86%E5%8F%B2%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%B8%8D%E5%8F%AF%E5%9B%9E%E6%94%B6%E2%80%9D"><span class="toc-text">十四、Ethereum 的真正问题，不是复杂，而是“历史复杂度不可回收”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%81%E4%BA%94%E3%80%81%E8%BF%99%E5%B0%B1%E6%98%AF-Ethereum-%E6%9C%80%E2%80%9C%E8%84%8F%E2%80%9D%E7%9A%84%E5%9C%B0%E6%96%B9"><span class="toc-text">十五、这就是 Ethereum 最“脏”的地方</span></a></li></ol></nav></details></aside><div class="prose"><p>如果今天让一群工程师从零开始设计一条区块链，他们大概率不会设计出今天的 Ethereum。</p>
 <p>不是因为 Ethereum 做不到事情。</p>
 <p>恰恰相反，Ethereum 最大的问题是：<strong>它什么都能做，但很多东西都是后来补进去的。</strong></p>
 <p>十多年的运行历史、一次次安全事故、Gas 模型修改、账户抽象、共识切换、Layer 2 扩容，以及为了继续兼容过去而留下来的无数特殊逻辑，最终全部沉积在了同一套协议里。</p>
@@ -57,7 +58,7 @@ func DAODrainList() []common.Address &#123;
 <p>一个已经结束十年的事件，因为不能破坏历史共识，所以永远不能真正从代码里删除。</p>
 </blockquote>
 <hr>
-<h1 id="二、一份客户端，背着十几年所有-Ethereum-活过"><a href="#二、一份客户端，背着十几年所有-Ethereum-活过" class="headerlink" title="二、一份客户端，背着十几年所有 Ethereum 活过"></a>二、一份客户端，背着十几年所有 Ethereum 活过</h1><p>接下来打开 go-ethereum 的 <code>params/config.go</code>。</p>
+<h2 id="二、一份客户端，背着十几年所有-Ethereum-活过"><a href="#二、一份客户端，背着十几年所有-Ethereum-活过" class="headerlink" title="二、一份客户端，背着十几年所有 Ethereum 活过"></a>二、一份客户端，背着十几年所有 Ethereum 活过</h2><p>接下来打开 go-ethereum 的 <code>params/config.go</code>。</p>
 <p>你会看到一种非常壮观的东西：</p>
 <pre><code class="text">HomesteadBlock
 DAOForkBlock
@@ -142,7 +143,7 @@ Frontier
 <p>所有这些历史最后都叫：</p>
 <p><strong>Ethereum。</strong></p>
 <hr>
-<h1 id="三、最尴尬的设计债务之一：EOA-实在太蠢"><a href="#三、最尴尬的设计债务之一：EOA-实在太蠢" class="headerlink" title="三、最尴尬的设计债务之一：EOA 实在太蠢"></a>三、最尴尬的设计债务之一：EOA 实在太蠢</h1><p>Ethereum 早期账户体系非常简单：</p>
+<h2 id="三、最尴尬的设计债务之一：EOA-实在太蠢"><a href="#三、最尴尬的设计债务之一：EOA-实在太蠢" class="headerlink" title="三、最尴尬的设计债务之一：EOA 实在太蠢"></a>三、最尴尬的设计债务之一：EOA 实在太蠢</h2><p>Ethereum 早期账户体系非常简单：</p>
 <p>一类叫 EOA。</p>
 <p>一类叫 Contract Account。</p>
 <p>EOA 的权限模型基本上就是：</p>
@@ -177,7 +178,7 @@ transaction
 <p>于是 Ethereum 花了之后十年时间，想办法让账户变得不像 EOA。</p>
 <p>这才有了 Account Abstraction。</p>
 <hr>
-<h1 id="四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”"><a href="#四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”" class="headerlink" title="四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”"></a>四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”</h1><p>4337 是 Ethereum 技术债务里非常漂亮、同时也非常脏的一个例子。</p>
+<h2 id="四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”"><a href="#四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”" class="headerlink" title="四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”"></a>四、ERC-4337：为了不改协议，又在协议上面造了一套“伪交易系统”</h2><p>4337 是 Ethereum 技术债务里非常漂亮、同时也非常脏的一个例子。</p>
 <p>它解决的问题当然是真实的。</p>
 <p>但看看它是怎么解决的。</p>
 <p>普通 Ethereum 交易：</p>
@@ -263,7 +264,7 @@ Paymaster
 <p>这就是 Ethereum 最典型的技术哲学：</p>
 <p><strong>尽量不推翻过去，在过去上面再盖一层。</strong></p>
 <hr>
-<h1 id="五、然后-Ethereum-又发现：4337-终究不是原生账户抽象"><a href="#五、然后-Ethereum-又发现：4337-终究不是原生账户抽象" class="headerlink" title="五、然后 Ethereum 又发现：4337 终究不是原生账户抽象"></a>五、然后 Ethereum 又发现：4337 终究不是原生账户抽象</h1><p>问题来了。</p>
+<h2 id="五、然后-Ethereum-又发现：4337-终究不是原生账户抽象"><a href="#五、然后-Ethereum-又发现：4337-终究不是原生账户抽象" class="headerlink" title="五、然后 Ethereum 又发现：4337 终究不是原生账户抽象"></a>五、然后 Ethereum 又发现：4337 终究不是原生账户抽象</h2><p>问题来了。</p>
 <p>既然 4337 那么好，为什么后来又出现 EIP-7702？</p>
 <p>因为 4337 最大的问题从一开始就写在设计目标里：</p>
 <p><strong>它不修改 Ethereum 共识层。</strong></p>
@@ -274,7 +275,7 @@ Paymaster
 <p>Ethereum 最终只能继续给 EOA 打补丁。</p>
 <p>于是出现 EIP-7702。</p>
 <hr>
-<h1 id="六、EIP-7702：一个-EOA，现在居然可以“指向代码”"><a href="#六、EIP-7702：一个-EOA，现在居然可以“指向代码”" class="headerlink" title="六、EIP-7702：一个 EOA，现在居然可以“指向代码”"></a>六、EIP-7702：一个 EOA，现在居然可以“指向代码”</h1><p>7702 的设计相当魔幻。</p>
+<h2 id="六、EIP-7702：一个-EOA，现在居然可以“指向代码”"><a href="#六、EIP-7702：一个-EOA，现在居然可以“指向代码”" class="headerlink" title="六、EIP-7702：一个 EOA，现在居然可以“指向代码”"></a>六、EIP-7702：一个 EOA，现在居然可以“指向代码”</h2><p>7702 的设计相当魔幻。</p>
 <p>它允许一个 EOA 写入一种特殊的 delegation indicator：</p>
 <pre><code class="text">0xef0100 || address
 </code></pre>
@@ -314,7 +315,7 @@ EOA.code = 0xef0100 || contract_address
 <p>不能拆墙。</p>
 <p>于是就在墙里面再埋一根管子。</p>
 <hr>
-<h1 id="七、还没结束：现在又来了-EIP-8141"><a href="#七、还没结束：现在又来了-EIP-8141" class="headerlink" title="七、还没结束：现在又来了 EIP-8141"></a>七、还没结束：现在又来了 EIP-8141</h1><p>如果你刚才说的“4E81 &#x2F; 4E91”指的是近期 Ethereum 在讨论的<strong>原生 Gas sponsorship &#x2F; Native Account Abstraction</strong>，你想说的很可能是：</p>
+<h2 id="七、还没结束：现在又来了-EIP-8141"><a href="#七、还没结束：现在又来了-EIP-8141" class="headerlink" title="七、还没结束：现在又来了 EIP-8141"></a>七、还没结束：现在又来了 EIP-8141</h2><p>如果你刚才说的“4E81 &#x2F; 4E91”指的是近期 Ethereum 在讨论的<strong>原生 Gas sponsorship &#x2F; Native Account Abstraction</strong>，你想说的很可能是：</p>
 <p><strong>EIP-8141：Frame Transaction。</strong></p>
 <p>它比 4337 更进一步。</p>
 <p>8141 直接提出新的 transaction type：</p>
@@ -370,7 +371,7 @@ Frame Transaction
 <p>而是：</p>
 <p>继续共存。</p>
 <hr>
-<h1 id="八、Blob：为了-Layer-2，Layer-1-甚至专门长出了一个新的数据器官"><a href="#八、Blob：为了-Layer-2，Layer-1-甚至专门长出了一个新的数据器官" class="headerlink" title="八、Blob：为了 Layer 2，Layer 1 甚至专门长出了一个新的数据器官"></a>八、Blob：为了 Layer 2，Layer 1 甚至专门长出了一个新的数据器官</h1><p>Ethereum 另一个极其典型的工程妥协，是 EIP-4844。</p>
+<h2 id="八、Blob：为了-Layer-2，Layer-1-甚至专门长出了一个新的数据器官"><a href="#八、Blob：为了-Layer-2，Layer-1-甚至专门长出了一个新的数据器官" class="headerlink" title="八、Blob：为了 Layer 2，Layer 1 甚至专门长出了一个新的数据器官"></a>八、Blob：为了 Layer 2，Layer 1 甚至专门长出了一个新的数据器官</h2><p>Ethereum 另一个极其典型的工程妥协，是 EIP-4844。</p>
 <p>Ethereum 最初的扩容故事并不是：</p>
 <blockquote>
 <p>L1 不负责执行大量交易，以后主要给 Rollup 提供 Data Availability。</p>
@@ -420,7 +421,7 @@ Blob Sidecar
 <p>最后 Ethereum 协议反过来为了 Rollup 修改自己。</p>
 <p>尾巴开始摇狗。</p>
 <hr>
-<h1 id="九、Layer-2-越成功，Ethereum-的整体系统反而越不像“一条链”"><a href="#九、Layer-2-越成功，Ethereum-的整体系统反而越不像“一条链”" class="headerlink" title="九、Layer 2 越成功，Ethereum 的整体系统反而越不像“一条链”"></a>九、Layer 2 越成功，Ethereum 的整体系统反而越不像“一条链”</h1><p>这也是我认为 Rollup 路线最荒诞的地方。</p>
+<h2 id="九、Layer-2-越成功，Ethereum-的整体系统反而越不像“一条链”"><a href="#九、Layer-2-越成功，Ethereum-的整体系统反而越不像“一条链”" class="headerlink" title="九、Layer 2 越成功，Ethereum 的整体系统反而越不像“一条链”"></a>九、Layer 2 越成功，Ethereum 的整体系统反而越不像“一条链”</h2><p>这也是我认为 Rollup 路线最荒诞的地方。</p>
 <p>Ethereum 曾经最强大的叙事之一叫：</p>
 <p><strong>Composability。</strong></p>
 <p>所有合约在同一个 state machine。</p>
@@ -476,7 +477,7 @@ Starknet
 <p>更讽刺的是，为了维护这套架构，Ethereum L1 还要不断修改。</p>
 <p>Blob 就是最明显的例子。</p>
 <hr>
-<h1 id="十、Difficulty-Bomb：一个“临时机制”，延期了一次又一次"><a href="#十、Difficulty-Bomb：一个“临时机制”，延期了一次又一次" class="headerlink" title="十、Difficulty Bomb：一个“临时机制”，延期了一次又一次"></a>十、Difficulty Bomb：一个“临时机制”，延期了一次又一次</h1><p>Ethereum 历史上还有一个非常经典的设计：</p>
+<h2 id="十、Difficulty-Bomb：一个“临时机制”，延期了一次又一次"><a href="#十、Difficulty-Bomb：一个“临时机制”，延期了一次又一次" class="headerlink" title="十、Difficulty Bomb：一个“临时机制”，延期了一次又一次"></a>十、Difficulty Bomb：一个“临时机制”，延期了一次又一次</h2><p>Ethereum 历史上还有一个非常经典的设计：</p>
 <p><strong>Difficulty Bomb。</strong></p>
 <p>当年为了迫使网络最终从 PoW 转向 PoS，Ethereum 在协议里设计了 Difficulty Bomb，让挖矿难度最终指数级提高。</p>
 <p>理论上很漂亮：</p>
@@ -504,7 +505,7 @@ Gray Glacier
 <p>未来没有按预计发生。</p>
 <p>于是再写一个 EIP，修改上一个机制。</p>
 <hr>
-<h1 id="十一、Gas-规则本身，也是一部考古学"><a href="#十一、Gas-规则本身，也是一部考古学" class="headerlink" title="十一、Gas 规则本身，也是一部考古学"></a>十一、Gas 规则本身，也是一部考古学</h1><p>Ethereum EVM 看起来像一个固定虚拟机。</p>
+<h2 id="十一、Gas-规则本身，也是一部考古学"><a href="#十一、Gas-规则本身，也是一部考古学" class="headerlink" title="十一、Gas 规则本身，也是一部考古学"></a>十一、Gas 规则本身，也是一部考古学</h2><p>Ethereum EVM 看起来像一个固定虚拟机。</p>
 <p>其实不是。</p>
 <p>很多 opcode 的 Gas cost 在历史上发生过变化。</p>
 <p>为什么？</p>
@@ -536,7 +537,7 @@ access list
 <p>这很难叫漂亮。</p>
 <p>这是一个现实系统在遭遇攻击和性能瓶颈以后，不断重新校准成本模型留下来的疤。</p>
 <hr>
-<h1 id="十二、SELFDESTRUCT：一个-opcode-活着活着，语义被改了"><a href="#十二、SELFDESTRUCT：一个-opcode-活着活着，语义被改了" class="headerlink" title="十二、SELFDESTRUCT：一个 opcode 活着活着，语义被改了"></a>十二、SELFDESTRUCT：一个 opcode 活着活着，语义被改了</h1><p>还有一个特别能说明 Ethereum 问题的东西：</p>
+<h2 id="十二、SELFDESTRUCT：一个-opcode-活着活着，语义被改了"><a href="#十二、SELFDESTRUCT：一个-opcode-活着活着，语义被改了" class="headerlink" title="十二、SELFDESTRUCT：一个 opcode 活着活着，语义被改了"></a>十二、SELFDESTRUCT：一个 opcode 活着活着，语义被改了</h2><p>还有一个特别能说明 Ethereum 问题的东西：</p>
 <p><code>SELFDESTRUCT</code></p>
 <p>早期 Ethereum 中，合约可以 SELFDESTRUCT：</p>
 <p>删除代码。</p>
@@ -561,7 +562,7 @@ access list
 </blockquote>
 <p>那基本就是 legacy compatibility 最标准的症状之一。</p>
 <hr>
-<h1 id="十三、Ethereum-今天已经不是一套优雅设计，而是一座城市"><a href="#十三、Ethereum-今天已经不是一套优雅设计，而是一座城市" class="headerlink" title="十三、Ethereum 今天已经不是一套优雅设计，而是一座城市"></a>十三、Ethereum 今天已经不是一套优雅设计，而是一座城市</h1><p>这时候有人可能会反驳：</p>
+<h2 id="十三、Ethereum-今天已经不是一套优雅设计，而是一座城市"><a href="#十三、Ethereum-今天已经不是一套优雅设计，而是一座城市" class="headerlink" title="十三、Ethereum 今天已经不是一套优雅设计，而是一座城市"></a>十三、Ethereum 今天已经不是一套优雅设计，而是一座城市</h2><p>这时候有人可能会反驳：</p>
 <p>Windows 不也兼容几十年前的软件？</p>
 <p>Linux Kernel 不也有历史包袱？</p>
 <p>TCP&#x2F;IP 不也有大量历史问题？</p>
@@ -588,7 +589,7 @@ access list
 <p>因为后来车太多。</p>
 <p>这就是 Ethereum。</p>
 <hr>
-<h1 id="十四、Ethereum-的真正问题，不是复杂，而是“历史复杂度不可回收”"><a href="#十四、Ethereum-的真正问题，不是复杂，而是“历史复杂度不可回收”" class="headerlink" title="十四、Ethereum 的真正问题，不是复杂，而是“历史复杂度不可回收”"></a>十四、Ethereum 的真正问题，不是复杂，而是“历史复杂度不可回收”</h1><p>复杂本身不是罪。</p>
+<h2 id="十四、Ethereum-的真正问题，不是复杂，而是“历史复杂度不可回收”"><a href="#十四、Ethereum-的真正问题，不是复杂，而是“历史复杂度不可回收”" class="headerlink" title="十四、Ethereum 的真正问题，不是复杂，而是“历史复杂度不可回收”"></a>十四、Ethereum 的真正问题，不是复杂，而是“历史复杂度不可回收”</h2><p>复杂本身不是罪。</p>
 <p>Solana 也复杂。</p>
 <p>Bitcoin 也有历史兼容。</p>
 <p>操作系统更复杂。</p>
@@ -619,7 +620,7 @@ access list
 <p><strong>每一次局部决定看起来都非常合理。</strong></p>
 <p>然后十年之后，把所有“合理决定”叠在一起，就得到一座没有人能够完整装进脑子里的系统。</p>
 <hr>
-<h1 id="十五、这就是-Ethereum-最“脏”的地方"><a href="#十五、这就是-Ethereum-最“脏”的地方" class="headerlink" title="十五、这就是 Ethereum 最“脏”的地方"></a>十五、这就是 Ethereum 最“脏”的地方</h1><p>所以当我说：</p>
+<h2 id="十五、这就是-Ethereum-最“脏”的地方"><a href="#十五、这就是-Ethereum-最“脏”的地方" class="headerlink" title="十五、这就是 Ethereum 最“脏”的地方"></a>十五、这就是 Ethereum 最“脏”的地方</h2><p>所以当我说：</p>
 <p><strong>Ethereum 的技术架构很脏。</strong></p>
 <p>我的意思并不是：</p>
 <p>Ethereum 开发者能力差。</p>
@@ -669,4 +670,4 @@ access list
 <p>2016 年那场黑客攻击留下来的地址，</p>
 <p>仍然静静地躺在那里。</p>
 <p><strong>这就是 Ethereum 的技术架构到底有多脏。</strong></p>
-</div></div></div></body><!-- Defer non-critical scripts for better performance--><script defer src="/js/jquery.min.js?v=v1.2"></script><script defer src="/js/highlight.min.js?v=v1.2"></script><script defer src="/js/main.js?v=v1.2"></script><script defer src="/js/lightbox.js?v=v1.2"></script><script defer src="/js/bootstrap.min.js?v=v1.2"></script></html>
+</div></div><div class="end"><a href="/">← 全部文章</a><a href="/categories/%E6%8A%80%E6%9C%AF%E8%B0%83%E7%A0%94/">更多技术调研 →</a></div></article><dialog id="viewer" aria-label="查看大图"><button aria-label="关闭大图">×</button><img alt=""/></dialog></main><footer class="wrap"><a href="https://smallyu.net/">smallyu.net ↗</a><span>AI 生成内容</span><a href="#top">返回顶部 ↑</a></footer></body></html>

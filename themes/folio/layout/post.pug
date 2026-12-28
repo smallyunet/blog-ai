@@ -1,0 +1,29 @@
+- const articleHTML = folioContent(page)
+- const category = page.categories.first()
+- const minutes = Math.ceil(wordcount(page.content)/theme.words_per_minute)
+article.paper
+  header.lead
+    .byline
+      if category
+        a(href=url_for(category.path))= category.name
+      time(datetime=date(page.date,'YYYY-MM-DD'))= date(page.date,'YYYY.MM.DD')
+      span= minutes + ' 分钟阅读'
+      span AI 生成
+    h1= page.title
+    if page.description
+      p= page.description
+  - const outline = toc(articleHTML,{list_number:false,max_depth:(articleHTML.match(/<h2 /g)||[]).length > 12 ? 2 : 3})
+  .reading
+    if outline
+      aside
+        details#outline(open)
+          summary 文章目录
+          nav(aria-label="文章目录")!= outline
+    .prose!= articleHTML
+  .end
+    a(href="/") ← 全部文章
+    if category
+      a(href=url_for(category.path))= '更多' + category.name + ' →'
+dialog#viewer(aria-label="查看大图")
+  button(aria-label="关闭大图") ×
+  img(alt="")

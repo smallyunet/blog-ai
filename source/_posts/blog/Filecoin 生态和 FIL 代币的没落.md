@@ -2,6 +2,8 @@
 layout: post
 title: Filecoin 生态和 FIL 代币的没落
 date: 2026-09-18 20:53:00
+categories: [研究综述]
+description: 网络能存多少数据，客户实际用了多少，又有多少需求能变成 FIL 持有人的收益？从存储市场回看 Filecoin 的经济模型。
 ---
 
 

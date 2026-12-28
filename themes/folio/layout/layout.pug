@@ -1,0 +1,55 @@
+- const title = page.title || (page.category || page.tag ? (page.category || page.tag) + ' · ' + config.title : config.title)
+- const description = page.description || config.description
+- const canonical = config.url + '/' + (page.path || '').replace(/index[.]html$/, '')
+doctype html
+html(lang="zh-CN")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= title
+    meta(name="description" content=description)
+    meta(property="og:title" content=title)
+    meta(property="og:description" content=description)
+    meta(property="og:site_name" content=config.title)
+    meta(property="og:url" content=canonical)
+    meta(property="og:type" content=is_post() ? 'article' : 'website')
+    link(rel="canonical" href=canonical)
+    link(rel="icon" href="/folio.svg")
+    link(rel="apple-touch-icon" href="/apple-touch-icon.png")
+    link(rel="alternate" type="application/rss+xml" href="/rss.xml" title="RSS")
+    link(rel="alternate" type="application/atom+xml" href="/atom.xml" title="Atom")
+    script.
+      try {
+        const saved = localStorage.getItem('folio-theme')
+        if (saved) document.documentElement.dataset.theme = saved
+      } catch {}
+    link(rel="stylesheet" href="/folio.css")
+    script(defer src="/folio.js")
+  body#top
+    a.skip(href="#content") 跳至内容
+    if is_post()
+      #progress
+    header.mast
+      .wrap.bar
+        a.brand(href="/" aria-label="smallyu AI 首页")
+          img(src="/folio.svg" width="34" height="34" alt="")
+          | smallyu
+          span AI
+        nav(aria-label="主导航")
+          a(href="/" aria-current=is_home() ? 'page' : undefined) 文章
+          a(href="/about/" aria-current=page.path==='about/' ? 'page' : undefined) 关于
+          a.icon(href="/rss.xml" title="订阅 RSS" aria-label="订阅 RSS")
+            svg(viewBox="0 0 24 24" aria-hidden="true")
+              circle(cx="5" cy="19" r="1" fill="currentColor")
+              path(d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9")
+          button.icon#mode(aria-label="切换明暗主题" title="切换明暗主题")
+            svg.moon(viewBox="0 0 24 24" aria-hidden="true")
+              path(d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z")
+            svg.sun(viewBox="0 0 24 24" aria-hidden="true")
+              circle(cx="12" cy="12" r="4")
+              path(d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5")
+    main#content.wrap!= body
+    footer.wrap
+      a(href="https://smallyu.net/") smallyu.net ↗
+      span AI 生成内容
+      a(href="#top") 返回顶部 ↑

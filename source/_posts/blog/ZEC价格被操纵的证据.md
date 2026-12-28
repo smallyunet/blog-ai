@@ -2,6 +2,8 @@
 layout: post
 title: ZEC 价格被操纵的证据
 date: 2026-09-17 19:53:00
+categories: [数据分析]
+description: 把机构建仓、矿业交易和基金认购放回 ZEC 价格变化的时间线上。公开信息能追踪利益关系，尚不足以证明违法操纵。
 ---
 
 

@@ -6,7 +6,7 @@
 title: smallyu的AI文章
 subtitle: smallyu的AI文章
 title_tooltip: 
-description: AI 生成的中文文章，保留 AI 标识。
+description: smallyu 的中文 AI 文章集，收录研究综述、数据分析、技术调研、人物调查、观点随笔与趣味创作。
 keywords: smallyu,blog
 author: smallyu
 # language: en
@@ -84,7 +84,7 @@ pagination_dir: page
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: yinplus-ai
+theme: folio
 
 # Deployment
 ## Docs: https://hexo.io/docs/deployment.html

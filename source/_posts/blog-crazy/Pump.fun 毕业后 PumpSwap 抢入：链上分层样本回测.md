@@ -2,6 +2,8 @@
 layout: post
 title: Pump.fun 毕业后 PumpSwap 抢入：链上分层样本回测
 date: 2026-09-21 22:53:00
+categories: [数据分析]
+description: 在 30 天内每天抽取 15 分钟，追踪 Pump.fun 代币迁移到 PumpSwap 后的交易，比较不同入场顺序下的模拟结果。
 ---
 
 
