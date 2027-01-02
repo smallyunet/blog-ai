@@ -23,7 +23,7 @@ html(lang="zh-CN")
         const saved = localStorage.getItem('folio-theme')
         if (saved) document.documentElement.dataset.theme = saved
       } catch {}
-    link(rel="stylesheet" href="/folio.css")
+    link(rel="stylesheet" href="/folio.css?v=2")
     script(defer src="/folio.js")
   body#top
     a.skip(href="#content") 跳至内容
@@ -32,12 +32,10 @@ html(lang="zh-CN")
     header.mast
       .wrap.bar
         a.brand(href="/" aria-label="smallyu AI 首页")
-          img(src="/folio.svg" width="34" height="34" alt="")
-          | smallyu
-          span AI
+          | smallyu 的 AI 文章
         nav(aria-label="主导航")
-          a(href="/" aria-current=is_home() ? 'page' : undefined) 文章
-          a(href="/about/" aria-current=page.path==='about/' ? 'page' : undefined) 关于
+          a(href="/" aria-current=is_home() || is_category() || is_tag() || is_post() ? 'page' : undefined) 文章
+          a(href="/about/" aria-current=page.path==='about/' || page.path==='about/index.html' ? 'page' : undefined) 关于
           a.icon(href="/rss.xml" title="订阅 RSS" aria-label="订阅 RSS")
             svg(viewBox="0 0 24 24" aria-hidden="true")
               circle(cx="5" cy="19" r="1" fill="currentColor")
